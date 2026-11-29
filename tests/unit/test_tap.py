@@ -35,12 +35,12 @@ class TestsFlextTapOracleOic:
     @staticmethod
     @c.Tests.MARK.parametrize(
         ("include_infrastructure", "expected_infrastructure"),
-        [(False, False), (True, True), (None, None), ("false", False)],
+        [(False, False), (True, True), (None, None)],
     )
     def test_discovery_returns_the_canonical_public_stream_catalog(
         tap_instance: p.Meltano.TapInstance,
         *,
-        include_infrastructure: bool | str | None,
+        include_infrastructure: bool | None,
         expected_infrastructure: bool | None,
     ) -> None:
         """Discovery returns exactly the streams owned by the public constants."""
@@ -58,6 +58,18 @@ class TestsFlextTapOracleOic:
             expected_names += tuple(c.TapOracleOic.INFRASTRUCTURE_STREAMS)
 
         tm.that(names, eq=expected_names)
+
+    @staticmethod
+    def test_public_settings_reject_string_infrastructure_flag() -> None:
+        """The strict namespace rejects strings even in the public relaxed mode."""
+        with u.Tests.raises(
+            c.ValidationError,
+            match=r"TapOracleOic\.include_infrastructure",
+        ):
+            FlextTapOracleOic(
+                settings={"include_infrastructure": "false"},
+                validate_config=False,
+            )
 
     @staticmethod
     @c.Tests.MARK.parametrize("envelope_key", ["items", "data"])
