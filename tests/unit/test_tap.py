@@ -33,11 +33,15 @@ class TestsFlextTapOracleOic:
         tm.that(tap_instance.tap_type, eq=tap_oracle_oic.name)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("include_infrastructure", [False, True, None])
+    @c.Tests.MARK.parametrize(
+        ("include_infrastructure", "expected_infrastructure"),
+        [(False, False), (True, True), (None, None), ("false", False)],
+    )
     def test_discovery_returns_the_canonical_public_stream_catalog(
         tap_instance: p.Meltano.TapInstance,
         *,
-        include_infrastructure: bool | None,
+        include_infrastructure: bool | str | None,
+        expected_infrastructure: bool | None,
     ) -> None:
         """Discovery returns exactly the streams owned by the public constants."""
         tap_oracle_oic = FlextTapOracleOic(
@@ -45,8 +49,12 @@ class TestsFlextTapOracleOic:
             validate_config=False,
         )
         names = u.Tests.discover_stream_names(tap_oracle_oic, tap_instance)
+        validated_infrastructure = (
+            tap_oracle_oic.oic_settings.TapOracleOic.include_infrastructure
+        )
+        tm.that(validated_infrastructure, eq=expected_infrastructure)
         expected_names = tuple(c.TapOracleOic.CORE_STREAMS)
-        if include_infrastructure:
+        if validated_infrastructure:
             expected_names += tuple(c.TapOracleOic.INFRASTRUCTURE_STREAMS)
 
         tm.that(names, eq=expected_names)
