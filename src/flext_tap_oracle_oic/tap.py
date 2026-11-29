@@ -80,7 +80,7 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         super().__init__()
         self._tap_config = u.json_dict_adapter().validate_python(settings or {})
         # NOTE (multi-agent): flat Singer config maps into the namespaced
-        # settings SSOT (settings.TapOracleOic.*, ADR-005); unknown keys ignored.
+        # settings SSOT (settings.TapOracleOic.*, ADR-005); unknown keys rejected.
         self._oic_settings = FlextTapOracleOicSettings.model_validate(
             {"TapOracleOic": self._tap_config},
             strict=validate_config,
@@ -137,12 +137,13 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         """
         self.logger.info("Discovering Oracle OIC streams using consolidated streams")
         stream_names = list(c.TapOracleOic.CORE_STREAMS)
-        if self._tap_config.get("include_infrastructure", False):
+        if self._oic_settings.TapOracleOic.include_infrastructure:
             stream_names.extend(c.TapOracleOic.INFRASTRUCTURE_STREAMS)
         # The registry derives from the declaring namespace: every stream class
         # owns its ``name`` default, so no hand-maintained name→class table exists.
         registry: MutableMapping[str, type[FlextTapOracleOicModelsBase.StreamBase]] = {}
-        for member in vars(FlextTapOracleOicModelsStreams).values():
+        for member_name in tuple(vars(FlextTapOracleOicModelsStreams)):
+            member = getattr(FlextTapOracleOicModelsStreams, member_name)
             if not isinstance(member, type) or not issubclass(
                 member,
                 FlextTapOracleOicModelsBase.StreamBase,
@@ -152,7 +153,6 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         streams = [
             registry[stream_name].model_validate({"settings": self._tap_config})
             for stream_name in stream_names
-            if stream_name in registry
         ]
         self.logger.info("Discovered %s streams from Oracle OIC", len(streams))
         return streams
