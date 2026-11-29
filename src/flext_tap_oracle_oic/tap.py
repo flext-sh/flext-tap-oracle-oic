@@ -142,7 +142,8 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         # The registry derives from the declaring namespace: every stream class
         # owns its ``name`` default, so no hand-maintained name→class table exists.
         registry: MutableMapping[str, type[FlextTapOracleOicModelsBase.StreamBase]] = {}
-        for member in vars(FlextTapOracleOicModelsStreams).values():
+        for member_name in tuple(vars(FlextTapOracleOicModelsStreams)):
+            member = getattr(FlextTapOracleOicModelsStreams, member_name)
             if not isinstance(member, type) or not issubclass(
                 member,
                 FlextTapOracleOicModelsBase.StreamBase,
@@ -152,7 +153,6 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         streams = [
             registry[stream_name].model_validate({"settings": self._tap_config})
             for stream_name in stream_names
-            if stream_name in registry
         ]
         self.logger.info("Discovered %s streams from Oracle OIC", len(streams))
         return streams

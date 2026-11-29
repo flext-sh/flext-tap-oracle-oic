@@ -7,9 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from tests import (
+    FlextTapOracleOic,
     FlextTapOracleOicPaginator,
     FlextTapOracleOicSettings,
     c,
@@ -19,9 +18,6 @@ from tests import (
     tm,
     u,
 )
-
-if TYPE_CHECKING:
-    from tests import FlextTapOracleOic
 
 
 class TestsFlextTapOracleOic:
@@ -37,14 +33,22 @@ class TestsFlextTapOracleOic:
         tm.that(tap_instance.tap_type, eq=tap_oracle_oic.name)
 
     @staticmethod
+    @c.Tests.MARK.parametrize("include_infrastructure", [False, True, None])
     def test_discovery_returns_the_canonical_public_stream_catalog(
-        tap_oracle_oic: FlextTapOracleOic,
         tap_instance: p.Meltano.TapInstance,
+        include_infrastructure: bool | None,
     ) -> None:
         """Discovery returns exactly the streams owned by the public constants."""
+        tap_oracle_oic = FlextTapOracleOic(
+            settings={"include_infrastructure": include_infrastructure},
+            validate_config=False,
+        )
         names = u.Tests.discover_stream_names(tap_oracle_oic, tap_instance)
+        expected_names = tuple(c.TapOracleOic.CORE_STREAMS)
+        if include_infrastructure:
+            expected_names += tuple(c.TapOracleOic.INFRASTRUCTURE_STREAMS)
 
-        tm.that(names, eq=tuple(c.TapOracleOic.CORE_STREAMS))
+        tm.that(names, eq=expected_names)
 
     @staticmethod
     @c.Tests.MARK.parametrize("envelope_key", ["items", "data"])

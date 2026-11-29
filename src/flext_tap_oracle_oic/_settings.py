@@ -47,6 +47,9 @@ class FlextTapOracleOicSettings(FlextSettings):
         timeout: Annotated[int, m.Field(ge=1, description="HTTP timeout (s)")] = 30
         max_retries: Annotated[int, m.Field(ge=0, description="Max retries")] = 3
         page_size: Annotated[int, m.Field(ge=1, description="Page size")] = 10
+        include_infrastructure: Annotated[
+            bool | None, m.Field(description="Infrastructure streams")
+        ] = False
         include_extended: Annotated[
             bool, m.Field(description="Extended metadata streams")
         ] = False
