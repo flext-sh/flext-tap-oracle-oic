@@ -36,6 +36,7 @@ class TestsFlextTapOracleOic:
     @c.Tests.MARK.parametrize("include_infrastructure", [False, True, None])
     def test_discovery_returns_the_canonical_public_stream_catalog(
         tap_instance: p.Meltano.TapInstance,
+        *,
         include_infrastructure: bool | None,
     ) -> None:
         """Discovery returns exactly the streams owned by the public constants."""
