@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Singer Oracle OIC tap protocols for FLEXT ecosystem.
 
 Only ``TapOracleOic.Paginator`` (consumed by ``models.py``) remains; every
