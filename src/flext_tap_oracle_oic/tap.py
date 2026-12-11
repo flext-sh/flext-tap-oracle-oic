@@ -17,7 +17,6 @@ from flext_tap_oracle_oic import (
     FlextTapOracleOicClient,
     FlextTapOracleOicSettings,
     c,
-    m,
     p,
     r,
     t,
@@ -175,7 +174,7 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         """
         _ = tap_instance
         streams = self.discover_oic_streams()
-        catalog_entries: list[p.Meltano.SingerCatalogEntry] = []
+        stream_defs: t.JsonValueList = []
         for stream in streams:
             entry_result = u.Meltano.build_catalog_entry(
                 stream_name=stream.name,
@@ -185,20 +184,16 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
             )
             if entry_result.failure:
                 return r[t.JsonMapping].from_failure(entry_result)
-            catalog_entries.append(entry_result.value)
-        catalog: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            m.Meltano.SingerCatalog(streams=tuple(catalog_entries)).model_dump(
-                by_alias=True,
-                exclude_defaults=True,
-                exclude_none=True,
-                mode="json",
-            ),
-        )
-        return r[t.JsonMapping].ok(
-            u.json_mapping_adapter().validate_python({
-                "streams": catalog.get("streams", []),
-            }),
-        )
+            stream_defs.append(
+                entry_result.value.model_dump(
+                    by_alias=True,
+                    exclude_defaults=True,
+                    exclude_none=True,
+                    mode="json",
+                ),
+            )
+        payload: t.JsonDict = {c.Meltano.PayloadKey.STREAMS: stream_defs}
+        return r[t.JsonMapping].ok(payload)
 
     def test_connection(self) -> p.Result[bool]:
         """Test the connection to Oracle OIC with a real API request.
