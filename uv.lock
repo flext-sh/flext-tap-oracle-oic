@@ -541,7 +541,7 @@ dependencies = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#fb5ada25ca417b9bea163ea4c3d8669b3ae77a89" }
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#9f57b619ff3ce01481c0d8d69cd66012827906d7" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -579,7 +579,7 @@ dependencies = [
 [[package]]
 name = "flext-infra"
 version = "0.12.3"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#892deb201c2604651d584c07e4f9eb7010ed7087" }
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#9fca264353534245b51de79c2832e1ac1a25ff50" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -604,7 +604,7 @@ dependencies = [
 [[package]]
 name = "flext-meltano"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#ac99a44bc5a597ecd262534d67a23ec1db40fb81" }
+source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#98fec49dcd26a963f6f7aacf5988fb717a10bff7" }
 dependencies = [
     { name = "flext-cli" },
     { name = "flext-core" },
