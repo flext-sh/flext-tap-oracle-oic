@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_tap_oracle_oic._typings.base import FlextTapOracleOicTypingsBase
 
 
-__all__: tuple[str, ...] = ("FlextTapOracleOicTypingsBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleOicTypingsBase": ".base",
+}
+__all__ = ("FlextTapOracleOicTypingsBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapOracleOicTypingsBase": ".base"},
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleOicTypingsBase",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
