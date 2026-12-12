@@ -42,8 +42,10 @@ class FlextTapOracleOicClient:
         self.settings = settings
         self.authenticator = authenticator
         api_config = FlextApiSettings.model_validate({
-            "base_url": settings.TapOracleOic.base_url.rstrip("/"),
-            "timeout": settings.TapOracleOic.timeout,
+            "Api": {
+                "base_url": settings.TapOracleOic.base_url.rstrip("/"),
+                "timeout": settings.TapOracleOic.timeout,
+            },
         })
         self._api_client = FlextApi(runtime_settings=api_config)
 

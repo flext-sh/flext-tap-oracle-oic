@@ -61,6 +61,9 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
                 if not isinstance(stream_id, str):
                     msg = "public discovery catalog entries require tap_stream_id"
                     raise TypeError(msg)
+                tm.that(stream.get("stream"), eq=stream_id)
+                tm.that(stream.get("schema"), is_=Mapping)
+                tm.that(stream.get("metadata"), is_=list)
                 names.append(stream_id)
             return tuple(names)
 
