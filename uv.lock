@@ -618,7 +618,7 @@ dependencies = [
 [[package]]
 name = "flext-meltano"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#01535310ace11a1cd9d9c51090afab667293ade6" }
+source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#98fec49dcd26a963f6f7aacf5988fb717a10bff7" }
 dependencies = [
     { name = "flext-cli" },
     { name = "flext-core" },
