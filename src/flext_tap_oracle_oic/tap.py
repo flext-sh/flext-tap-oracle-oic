@@ -187,7 +187,14 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
                 return r[t.JsonMapping].from_failure(entry_result)
             catalog_entries.append(entry_result.value)
         catalog: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            m.Meltano.SingerCatalog(streams=tuple(catalog_entries)).model_dump(
+            m.Meltano.SingerCatalog(
+                streams=tuple(
+                    m.Meltano.SingerCatalogEntry.model_validate(
+                        entry, from_attributes=True
+                    )
+                    for entry in catalog_entries
+                )
+            ).model_dump(
                 by_alias=True,
                 exclude_defaults=True,
                 exclude_none=True,
