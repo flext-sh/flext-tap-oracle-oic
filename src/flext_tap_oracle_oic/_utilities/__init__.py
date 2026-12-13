@@ -17,12 +17,9 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = ("FlextTapOracleOicUtilitiesValidation",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleOicUtilitiesValidation": ".validation",
+}
+__all__ = ("FlextTapOracleOicUtilitiesValidation",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapOracleOicUtilitiesValidation": ".validation"},
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleOicUtilitiesValidation",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

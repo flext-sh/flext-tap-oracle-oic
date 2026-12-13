@@ -1,32 +1,17 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/security.md`; adjust that workspace source, never this member projection. -->
+<!-- Projection digest: sha256:a1da2181b3dffbd6eee091f2c71d7a0f04a7e0831ddbb7ed95973599f0aff037; a hand edit fails make check. -->
 
 # flext-tap-oracle-oic - Security Guide
 
-> Project profile: `flext-tap-oracle-oic`
-
 <!-- TOC START -->
-
-- [Dependabot vulnerability governance](#dependabot-vulnerability-governance)
 
 <!-- TOC END -->
 
-Security practices are governed by project-specific policies and central architecture
-ADRs.
+> Project profile: `flext-tap-oracle-oic`
 
-Primary references:
+This guide is maintained once in the FLEXT workspace and is not copied into members.
+Read it on the branch this project integrates on:
 
-- `docs/architecture/adr/README.md`
-- `docs/architecture/baseline-v0.13.0.md`
-- `docs/reports/dependabot-alerts-2026-06-24.md`
-
-## Dependabot vulnerability governance
-
-- The official security alert inventory is at:
-  - `docs/reports/dependabot-alerts-2026-06-24.md`
-- The current plan covers three fronts:
-  - inventory alerts by severity and package,
-  - group remediations into waves (critical/high first),
-  - expand Dependabot to track Python modules with `pyproject.toml` in the monorepo.
-- Security execution must record evidence per action (alert, fix commit, and closure
-  status) in the bead tracker, without closing without a trail.
+[Security
+Guide](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/security.md)

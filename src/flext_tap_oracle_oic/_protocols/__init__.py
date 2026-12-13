@@ -21,24 +21,15 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleOicProtocolsBase": ".base",
+    "FlextTapOracleOicProtocolsEnvelope": ".envelope",
+    "FlextTapOracleOicProtocolsStreams": ".streams",
+}
+__all__ = (
     "FlextTapOracleOicProtocolsBase",
     "FlextTapOracleOicProtocolsEnvelope",
     "FlextTapOracleOicProtocolsStreams",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleOicProtocolsBase": ".base",
-        "FlextTapOracleOicProtocolsEnvelope": ".envelope",
-        "FlextTapOracleOicProtocolsStreams": ".streams",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapOracleOicProtocolsBase",
-        "FlextTapOracleOicProtocolsEnvelope",
-        "FlextTapOracleOicProtocolsStreams",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
