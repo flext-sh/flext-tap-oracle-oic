@@ -19,16 +19,15 @@
   Typed
 - Project class: `integration`
 - Keywords: `data-extraction`, `enterprise`, `etl`, `flext`, `singer`, `tap`, `typed`
-- Main facades: `FlextTapOracleOic`, `FlextTapOracleOicAuthenticator`,
-  `FlextTapOracleOicCli`, `FlextTapOracleOicClient`, `FlextTapOracleOicConfig`,
-  `FlextTapOracleOicConstants`, `FlextTapOracleOicExtractService`,
-  `FlextTapOracleOicModels` (+7 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTapOracleOic`, `FlextTapOracleOicAuthenticator`,
-  `FlextTapOracleOicCli`, `FlextTapOracleOicClient`, `FlextTapOracleOicConfig`,
-  `FlextTapOracleOicConstants`, `FlextTapOracleOicExtractService`,
-  `FlextTapOracleOicModels`, `FlextTapOracleOicPaginator`, `FlextTapOracleOicProtocols`
-  (+9 more)
+- Main facades: `FlextTapOracleOicVersion`, `FlextTapOracleOicConfig`,
+  `FlextTapOracleOicSettings`, `FlextTapOracleOicService`,
+  `FlextTapOracleOicAuthenticator`, `FlextTapOracleOicCli`, `FlextTapOracleOicClient`,
+  `FlextTapOracleOicConstants` (+7 more)
+- Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
+- Public symbol exports: `FlextTapOracleOicVersion`, `FlextTapOracleOicConfig`,
+  `config`, `FlextTapOracleOicSettings`, `settings`, `FlextTapOracleOicService`,
+  `tap_oracle_oic`, `FlextTapOracleOicAuthenticator`, `FlextTapOracleOicCli`, `main` (+9
+  more)
 - Exported module shortcuts: *none*
 - Generated module pages: `12`
 

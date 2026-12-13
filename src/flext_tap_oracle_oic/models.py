@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Oracle Integration Cloud Models using standardized [Project]Models pattern.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
@@ -21,9 +21,6 @@ from flext_tap_oracle_oic._models import (
 class FlextTapOracleOicModels(
     FlextMeltanoModels,
     FlextOracleOicModels,
-    FlextTapOracleOicModelsBase,
-    FlextTapOracleOicModelsEnvelope,
-    FlextTapOracleOicModelsStreams,
 ):
     """Oracle Integration Cloud tap models extending flext-core m.
 
@@ -34,9 +31,10 @@ class FlextTapOracleOicModels(
     """
 
     class TapOracleOic(
+        FlextTapOracleOicModelsBase.StreamBase,
+        FlextTapOracleOicModelsBase,
         FlextTapOracleOicModelsEnvelope,
         FlextTapOracleOicModelsStreams,
-        FlextTapOracleOicModelsBase.StreamBase,
     ):
         """TapOracleOic domain namespace."""
 

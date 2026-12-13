@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Oracle OIC TAP Constants extending flext-core platform constants.
 
 FLEXT Oracle OIC TAP specific constants that extend flext-core patterns.

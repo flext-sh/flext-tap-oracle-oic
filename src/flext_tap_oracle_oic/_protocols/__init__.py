@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Tap Oracle Oic. Protocols package.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -16,37 +16,20 @@ if TYPE_CHECKING:
     from flext_tap_oracle_oic._protocols.envelope import (
         FlextTapOracleOicProtocolsEnvelope,
     )
-    from flext_tap_oracle_oic._protocols.generated_models_taporacleoic import (
-        FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic,
-    )
     from flext_tap_oracle_oic._protocols.streams import (
         FlextTapOracleOicProtocolsStreams,
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleOicProtocolsBase": ".base",
+    "FlextTapOracleOicProtocolsEnvelope": ".envelope",
+    "FlextTapOracleOicProtocolsStreams": ".streams",
+}
+__all__ = (
     "FlextTapOracleOicProtocolsBase",
     "FlextTapOracleOicProtocolsEnvelope",
-    "FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic",
     "FlextTapOracleOicProtocolsStreams",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleOicProtocolsBase": ".base",
-        "FlextTapOracleOicProtocolsEnvelope": ".envelope",
-        "FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic": (
-            ".generated_models_taporacleoic"
-        ),
-        "FlextTapOracleOicProtocolsStreams": ".streams",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapOracleOicProtocolsBase",
-        "FlextTapOracleOicProtocolsEnvelope",
-        "FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic",
-        "FlextTapOracleOicProtocolsStreams",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

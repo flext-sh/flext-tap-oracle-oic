@@ -19,6 +19,7 @@ from flext_meltano import FlextMeltanoTapServiceBase
 from flext_tap_oracle_oic import (
     FlextTapOracleOic,
     FlextTapOracleOicExtractService,
+    __title__,
     m,
     p,
     t,
@@ -65,6 +66,7 @@ class FlextTapOracleOicService(FlextMeltanoTapServiceBase):
         return self.build_declarative_tap(
             spec,
             FlextTapOracleOicExtractService(),
+            package_name=__title__,
         )
 
 

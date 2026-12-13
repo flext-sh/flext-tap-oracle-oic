@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Tap Oracle OIC Types — MRO composition of parent type namespaces.
 
 All Singer protocol types are in ``m.Meltano.*``.

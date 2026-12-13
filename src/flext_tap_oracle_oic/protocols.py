@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Singer Oracle OIC tap protocols for FLEXT ecosystem.
 
 Only ``TapOracleOic.Paginator`` (consumed by ``models.py``) remains; every
@@ -17,7 +17,6 @@ from flext_oracle_oic import FlextOracleOicProtocols
 from flext_tap_oracle_oic._protocols import (
     FlextTapOracleOicProtocolsBase,
     FlextTapOracleOicProtocolsEnvelope,
-    FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic,
     FlextTapOracleOicProtocolsStreams,
 )
 
@@ -25,15 +24,10 @@ from flext_tap_oracle_oic._protocols import (
 class FlextTapOracleOicProtocols(
     FlextMeltanoProtocols,
     FlextOracleOicProtocols,
-    FlextTapOracleOicProtocolsBase,
-    FlextTapOracleOicProtocolsEnvelope,
-    FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic,
-    FlextTapOracleOicProtocolsStreams,
 ):
     """Singer Oracle OIC tap protocols facade — composes Meltano + OracleOic."""
 
     class TapOracleOic(
-        FlextTapOracleOicProtocolsGeneratedModelsTapOracleOic.TapOracleOic,
         FlextTapOracleOicProtocolsBase,
         FlextTapOracleOicProtocolsEnvelope,
         FlextTapOracleOicProtocolsStreams,

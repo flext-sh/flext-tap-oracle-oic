@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
-from flext_core import FlextSettings, m, t
+from flext_core import FlextSettings, FlextSettingsConfig, m, t
 
 _DEFAULT_BASE_URL = "https://localhost.integration.ocp.oraclecloud.com"
 
@@ -21,10 +21,12 @@ _DEFAULT_BASE_URL = "https://localhost.integration.ocp.oraclecloud.com"
 class FlextTapOracleOicSettings(FlextSettings):
     """Oracle OIC Singer tap settings; fields under ``settings.TapOracleOic.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = m.SettingsConfigDict(
-        env_prefix="FLEXT_TAP_ORACLE_OIC_",
-        env_nested_delimiter="__",
-        extra="ignore",
+    model_config: ClassVar[t.SettingsConfigDict] = (
+        FlextSettingsConfig.SettingsConfigDict(
+            env_prefix="FLEXT_TAP_ORACLE_OIC_",
+            env_nested_delimiter="__",
+            extra="ignore",
+        )
     )
 
     class _TapOracleOic(m.StrictModel):
@@ -47,6 +49,9 @@ class FlextTapOracleOicSettings(FlextSettings):
         timeout: Annotated[int, m.Field(ge=1, description="HTTP timeout (s)")] = 30
         max_retries: Annotated[int, m.Field(ge=0, description="Max retries")] = 3
         page_size: Annotated[int, m.Field(ge=1, description="Page size")] = 10
+        include_infrastructure: Annotated[
+            bool | None, m.Field(description="Infrastructure streams")
+        ] = False
         include_extended: Annotated[
             bool, m.Field(description="Extended metadata streams")
         ] = False

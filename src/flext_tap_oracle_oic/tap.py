@@ -17,7 +17,6 @@ from flext_tap_oracle_oic import (
     FlextTapOracleOicClient,
     FlextTapOracleOicSettings,
     c,
-    m,
     p,
     r,
     t,
@@ -80,7 +79,7 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         super().__init__()
         self._tap_config = u.json_dict_adapter().validate_python(settings or {})
         # NOTE (multi-agent): flat Singer config maps into the namespaced
-        # settings SSOT (settings.TapOracleOic.*, ADR-005); unknown keys ignored.
+        # settings SSOT (settings.TapOracleOic.*, ADR-005); unknown keys rejected.
         self._oic_settings = FlextTapOracleOicSettings.model_validate(
             {"TapOracleOic": self._tap_config},
             strict=validate_config,
@@ -137,12 +136,13 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         """
         self.logger.info("Discovering Oracle OIC streams using consolidated streams")
         stream_names = list(c.TapOracleOic.CORE_STREAMS)
-        if self._tap_config.get("include_infrastructure", False):
+        if self._oic_settings.TapOracleOic.include_infrastructure:
             stream_names.extend(c.TapOracleOic.INFRASTRUCTURE_STREAMS)
         # The registry derives from the declaring namespace: every stream class
         # owns its ``name`` default, so no hand-maintained name→class table exists.
         registry: MutableMapping[str, type[FlextTapOracleOicModelsBase.StreamBase]] = {}
-        for member in vars(FlextTapOracleOicModelsStreams).values():
+        for member_name in tuple(vars(FlextTapOracleOicModelsStreams)):
+            member = getattr(FlextTapOracleOicModelsStreams, member_name)
             if not isinstance(member, type) or not issubclass(
                 member,
                 FlextTapOracleOicModelsBase.StreamBase,
@@ -152,7 +152,6 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         streams = [
             registry[stream_name].model_validate({"settings": self._tap_config})
             for stream_name in stream_names
-            if stream_name in registry
         ]
         self.logger.info("Discovered %s streams from Oracle OIC", len(streams))
         return streams
@@ -175,7 +174,7 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         """
         _ = tap_instance
         streams = self.discover_oic_streams()
-        catalog_entries: list[p.Meltano.SingerCatalogEntry] = []
+        stream_defs: t.JsonValueList = []
         for stream in streams:
             entry_result = u.Meltano.build_catalog_entry(
                 stream_name=stream.name,
@@ -185,20 +184,16 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
             )
             if entry_result.failure:
                 return r[t.JsonMapping].from_failure(entry_result)
-            catalog_entries.append(entry_result.value)
-        catalog: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            m.Meltano.SingerCatalog(streams=tuple(catalog_entries)).model_dump(
-                by_alias=True,
-                exclude_defaults=True,
-                exclude_none=True,
-                mode="json",
-            ),
-        )
-        return r[t.JsonMapping].ok(
-            u.json_mapping_adapter().validate_python({
-                "streams": catalog.get("streams", []),
-            }),
-        )
+            stream_defs.append(
+                entry_result.value.model_dump(
+                    by_alias=True,
+                    exclude_defaults=True,
+                    exclude_none=True,
+                    mode="json",
+                ),
+            )
+        payload: t.JsonDict = {c.Meltano.PayloadKey.STREAMS: stream_defs}
+        return r[t.JsonMapping].ok(payload)
 
     def test_connection(self) -> p.Result[bool]:
         """Test the connection to Oracle OIC with a real API request.
