@@ -34,7 +34,7 @@ overrides = [
     { name = "flext-meltano", git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev" },
     { name = "flext-oracle-oic", git = "https://github.com/flext-sh/flext-oracle-oic.git?rev=0.12.0-dev" },
     { name = "flext-tests", git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev" },
-    { name = "rope", git = "https://github.com/marlon-costa-dc/rope.git?rev=29730e558b185e4db44216ba43f0270547906e8b" },
+    { name = "rope", git = "https://github.com/marlon-costa-dc/rope.git?rev=fcfb49b1506c81e28635576017a9733a4b884b8d" },
 ]
 excludes = [
     { package = { name = "flext-api" }, dependencies = ["flext-tap-oracle-oic"] },
@@ -578,8 +578,8 @@ dependencies = [
 
 [[package]]
 name = "flext-infra"
-version = "0.12.3"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#9fca264353534245b51de79c2832e1ac1a25ff50" }
+version = "0.12.5"
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#7b194da69911044ce9f019583651d7f7e2ac83bc" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -2140,8 +2140,8 @@ wheels = [
 
 [[package]]
 name = "rope"
-version = "1.15.2+dc.11"
-source = { git = "https://github.com/marlon-costa-dc/rope.git?rev=29730e558b185e4db44216ba43f0270547906e8b#29730e558b185e4db44216ba43f0270547906e8b" }
+version = "1.15.2+dc.13"
+source = { git = "https://github.com/marlon-costa-dc/rope.git?rev=fcfb49b1506c81e28635576017a9733a4b884b8d#fcfb49b1506c81e28635576017a9733a4b884b8d" }
 dependencies = [
     { name = "pytoolconfig", extra = ["global"] },
 ]

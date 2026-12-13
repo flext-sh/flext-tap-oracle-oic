@@ -17,20 +17,15 @@ if TYPE_CHECKING:
     from flext_tap_oracle_oic._constants.values import FlextTapOracleOicConstantsValues
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleOicConstantsBase": ".base",
+    "FlextTapOracleOicConstantsEnums": ".enums",
+    "FlextTapOracleOicConstantsValues": ".values",
+}
+__all__ = (
     "FlextTapOracleOicConstantsBase",
     "FlextTapOracleOicConstantsEnums",
     "FlextTapOracleOicConstantsValues",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleOicConstantsBase": ".base",
-        "FlextTapOracleOicConstantsEnums": ".enums",
-        "FlextTapOracleOicConstantsValues": ".values",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleOicConstantsEnums",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
