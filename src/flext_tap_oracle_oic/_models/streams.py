@@ -14,7 +14,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import ClassVar
 
-from flext_meltano import FlextMeltanoModels, t, u
+import flext_meltano
+from flext_meltano import FlextMeltanoModels, t
 
 from flext_tap_oracle_oic._models import FlextTapOracleOicModelsBase
 
@@ -44,98 +45,101 @@ class FlextTapOracleOicModelsStreams:
         requires_design_api: ClassVar[bool] = True
         default_sort: ClassVar[str | None] = "lastUpdated:desc"
         default_expand: ClassVar[str] = "connections,endpoints"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "id",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration ID",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "version",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration version",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration status",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "pattern",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration pattern",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "style",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration style",
-                    ),
-                    *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties,
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connections",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerObjectType()
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "id",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration ID",
                         ),
-                        description="Used connections",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "endpoints",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerObjectType()
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration name",
                         ),
-                        description="Integration endpoints",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "trackingu.Fields",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerStringType()
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "version",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration version",
                         ),
-                        description="Tracking fields",
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration status",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "pattern",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration pattern",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "style",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration style",
+                        ),
+                        *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties(),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connections",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerObjectType()
+                            ),
+                            description="Used connections",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "endpoints",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerObjectType()
+                            ),
+                            description="Integration endpoints",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "trackingu.Fields",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerStringType()
+                            ),
+                            description="Tracking fields",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "payloadTracking",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Payload tracking enabled",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "tracing",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Tracing enabled",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "lockedBy",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Locked by user",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "lockedFlag",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Is locked",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "projectId",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Project ID",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "folderId",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Folder ID",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "payloadTracking",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Payload tracking enabled",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "tracing",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Tracing enabled",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "lockedBy",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Locked by user",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "lockedFlag",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Is locked",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "projectId",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Project ID",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "folderId",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Folder ID",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class ConnectionsStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -153,82 +157,85 @@ class FlextTapOracleOicModelsStreams:
         api_category: ClassVar[str] = "core"
         requires_design_api: ClassVar[bool] = True
         default_sort: ClassVar[str | None] = "name:asc"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "id",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Connection ID",
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "id",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Connection ID",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Connection name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Connection description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "adapterType",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter type",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "adapterDisplayName",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter display name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "adapterVersion",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter version",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Connection status",
+                        ),
+                        *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties(),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connectionUrl",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Connection URL",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "securityPolicy",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Security policy",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connectionProperties",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerObjectType(),
+                            description="Connection properties",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "isValid",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Connection validity",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "usageCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Usage count",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "lockedBy",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Locked by user",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "lockedFlag",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Is locked",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Connection name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Connection description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "adapterType",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter type",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "adapterDisplayName",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter display name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "adapterVersion",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter version",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Connection status",
-                    ),
-                    *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties,
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connectionUrl",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Connection URL",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "securityPolicy",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Security policy",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connectionProperties",
-                        FlextMeltanoModels.Meltano.SingerObjectType(),
-                        description="Connection properties",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "isValid",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Connection validity",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "usageCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Usage count",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "lockedBy",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Locked by user",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "lockedFlag",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Is locked",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class PackagesStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -245,61 +252,64 @@ class FlextTapOracleOicModelsStreams:
         replication_key: str | None = "lastUpdated"
         api_category: ClassVar[str] = "core"
         default_sort: ClassVar[str | None] = "lastUpdated:desc"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "id",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Package ID",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Package name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Package description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "version",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Package version",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Package status",
-                    ),
-                    *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties,
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "integrations",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerObjectType()
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "id",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Package ID",
                         ),
-                        description="Included integrations",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connections",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerObjectType()
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Package name",
                         ),
-                        description="Included connections",
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Package description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "version",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Package version",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Package status",
+                        ),
+                        *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties(),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "integrations",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerObjectType()
+                            ),
+                            description="Included integrations",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connections",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerObjectType()
+                            ),
+                            description="Included connections",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "size",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Package size",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "projectId",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Project ID",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "size",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Package size",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "projectId",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Project ID",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class LookupsStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -315,52 +325,55 @@ class FlextTapOracleOicModelsStreams:
         primary_keys: ClassVar[Sequence[str]] = ["name"]
         replication_key: str | None = "lastUpdated"
         api_category: ClassVar[str] = "core"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Lookup name",
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Lookup name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Lookup description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "type",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Lookup type",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Lookup status",
+                        ),
+                        *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties(),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "valueCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Number of lookup values",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "defaultValue",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Default lookup value",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "isReadOnly",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Is read-only",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "usageCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Usage count",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Lookup description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "type",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Lookup type",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Lookup status",
-                    ),
-                    *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties,
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "valueCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Number of lookup values",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "defaultValue",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Default lookup value",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "isReadOnly",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Is read-only",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "usageCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Usage count",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class LibrariesStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -376,59 +389,62 @@ class FlextTapOracleOicModelsStreams:
         primary_keys: ClassVar[Sequence[str]] = ["id"]
         replication_key: str | None = "lastUpdated"
         api_category: ClassVar[str] = "infrastructure"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "id",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Library ID",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Library name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Library description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "type",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Library type",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Library status",
-                    ),
-                    *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties,
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "version",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Library version",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "size",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Library size",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "usageCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Usage count",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "functions",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerStringType()
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "id",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Library ID",
                         ),
-                        description="Available functions",
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Library name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Library description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "type",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Library type",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Library status",
+                        ),
+                        *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties(),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "version",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Library version",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "size",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Library size",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "usageCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Usage count",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "functions",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerStringType()
+                            ),
+                            description="Available functions",
+                        ),
                     ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class CertificatesStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -444,76 +460,79 @@ class FlextTapOracleOicModelsStreams:
         primary_keys: ClassVar[Sequence[str]] = ["name"]
         replication_key: str | None = "lastUpdated"
         api_category: ClassVar[str] = "security"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate name",
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "type",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate type",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate status",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "created",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                            description="Creation timestamp",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "lastUpdated",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                            description="Last update timestamp",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "createdBy",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Created by user",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "expirationDate",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                            description="Expiration date",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "issuer",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate issuer",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "subject",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate subject",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "serialNumber",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Serial number",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "fingerprint",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Certificate fingerprint",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "usageCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Usage count",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "type",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate type",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate status",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "created",
-                        FlextMeltanoModels.Meltano.SingerDateTimeType(),
-                        description="Creation timestamp",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "lastUpdated",
-                        FlextMeltanoModels.Meltano.SingerDateTimeType(),
-                        description="Last update timestamp",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "createdBy",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Created by user",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "expirationDate",
-                        FlextMeltanoModels.Meltano.SingerDateTimeType(),
-                        description="Expiration date",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "issuer",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate issuer",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "subject",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate subject",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "serialNumber",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Serial number",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "fingerprint",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Certificate fingerprint",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "usageCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Usage count",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class AdaptersStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -529,75 +548,78 @@ class FlextTapOracleOicModelsStreams:
         primary_keys: ClassVar[Sequence[str]] = ["id"]
         replication_key: str | None = None
         api_category: ClassVar[str] = "infrastructure"
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "id",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter ID",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "displayName",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter display name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "version",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter version",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "vendor",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter vendor",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "category",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Adapter category",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "capabilities",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerStringType()
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "id",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter ID",
                         ),
-                        description="Adapter capabilities",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connectionTypes",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerStringType()
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter name",
                         ),
-                        description="Connection types",
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "displayName",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter display name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "version",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter version",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "vendor",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter vendor",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "category",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Adapter category",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "capabilities",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerStringType()
+                            ),
+                            description="Adapter capabilities",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connectionTypes",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerStringType()
+                            ),
+                            description="Connection types",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "isCustom",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Is custom adapter",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "isDeprecated",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerBooleanType(),
+                            description="Is deprecated",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "documentationUrl",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Documentation URL",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "isCustom",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Is custom adapter",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "isDeprecated",
-                        FlextMeltanoModels.Meltano.SingerBooleanType(),
-                        description="Is deprecated",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "documentationUrl",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Documentation URL",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class ProjectsStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -614,56 +636,59 @@ class FlextTapOracleOicModelsStreams:
         replication_key: str | None = "lastUpdated"
         api_category: ClassVar[str] = "extended"
         requires_design_api: ClassVar[bool] = True
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "id",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Project ID",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "name",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Project name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "description",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Project description",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Project status",
-                    ),
-                    *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties,
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "folders",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerObjectType()
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "id",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Project ID",
                         ),
-                        description="Project folders",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "integrationCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Number of integrations",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connectionCount",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Number of connections",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "permissions",
-                        FlextMeltanoModels.Meltano.SingerArrayType(
-                            FlextMeltanoModels.Meltano.SingerObjectType()
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "name",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Project name",
                         ),
-                        description="Project permissions",
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "description",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Project description",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Project status",
+                        ),
+                        *FlextTapOracleOicModelsBase.StreamBase.oic_common_properties(),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "folders",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerObjectType()
+                            ),
+                            description="Project folders",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "integrationCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Number of integrations",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connectionCount",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Number of connections",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "permissions",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerArrayType(
+                                flext_meltano.FlextMeltanoSingerSdk.SingerObjectType()
+                            ),
+                            description="Project permissions",
+                        ),
                     ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class ExecutionsStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -680,66 +705,69 @@ class FlextTapOracleOicModelsStreams:
         replication_key: str | None = "startTime"
         api_category: ClassVar[str] = "monitoring"
         requires_monitoring_api: ClassVar[bool] = True
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "instanceId",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Execution instance ID",
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "instanceId",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Execution instance ID",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "integrationName",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "integrationVersion",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Integration version",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "status",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Execution status",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "startTime",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                            description="Execution start time",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "endTime",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                            description="Execution end time",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "duration",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Execution duration (ms)",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "errorCode",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Error code",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "errorMessage",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Error message",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "payloadSize",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Payload size",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "processedRecords",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerIntegerType(),
+                            description="Processed record count",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "integrationName",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "integrationVersion",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Integration version",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "status",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Execution status",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "startTime",
-                        FlextMeltanoModels.Meltano.SingerDateTimeType(),
-                        description="Execution start time",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "endTime",
-                        FlextMeltanoModels.Meltano.SingerDateTimeType(),
-                        description="Execution end time",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "duration",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Execution duration (ms)",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "errorCode",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Error code",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "errorMessage",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Error message",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "payloadSize",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Payload size",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "processedRecords",
-                        FlextMeltanoModels.Meltano.SingerIntegerType(),
-                        description="Processed record count",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
     class MetricsStream(FlextTapOracleOicModelsBase.StreamBase):
@@ -756,51 +784,54 @@ class FlextTapOracleOicModelsStreams:
         replication_key: str | None = "timestamp"
         api_category: ClassVar[str] = "monitoring"
         requires_monitoring_api: ClassVar[bool] = True
-        stream_schema: t.JsonMapping = u.json_mapping_adapter().validate_python(
-            FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
-                FlextMeltanoModels.Meltano.SingerPropertiesList(
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "metricId",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Metric ID",
+        stream_schema: t.JsonMapping = FlextMeltanoModels.Field(
+            default_factory=lambda: (
+                FlextTapOracleOicModelsBase.StreamBase.schema_mapping(
+                    flext_meltano.FlextMeltanoSingerSdk.SingerPropertiesList(
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "metricId",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Metric ID",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "metricName",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Metric name",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "timestamp",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                            description="Metric timestamp",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "value",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerNumberType(),
+                            description="Metric value",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "unit",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Metric unit",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "tags",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerObjectType(),
+                            description="Metric tags",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "integrationName",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Related integration",
+                        ),
+                        flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                            "connectionName",
+                            flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                            description="Related connection",
+                        ),
                     ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "metricName",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Metric name",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "timestamp",
-                        FlextMeltanoModels.Meltano.SingerDateTimeType(),
-                        description="Metric timestamp",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "value",
-                        FlextMeltanoModels.Meltano.SingerNumberType(),
-                        description="Metric value",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "unit",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Metric unit",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "tags",
-                        FlextMeltanoModels.Meltano.SingerObjectType(),
-                        description="Metric tags",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "integrationName",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Related integration",
-                    ),
-                    FlextMeltanoModels.Meltano.SingerProperty(
-                        "connectionName",
-                        FlextMeltanoModels.Meltano.SingerStringType(),
-                        description="Related connection",
-                    ),
-                ),
+                )
             ),
+            validate_default=True,
         )
 
 

@@ -10,8 +10,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Annotated, ClassVar
 
-from flext_meltano import m, t, u
-from typing_extensions import TypeForm
+import flext_meltano
+from flext_meltano import m, t
 
 from flext_tap_oracle_oic._protocols import FlextTapOracleOicProtocolsBase
 
@@ -43,7 +43,7 @@ class FlextTapOracleOicModelsBase:
                 description="Runtime stream settings passed by the tap",
             ),
         ] = m.Field(
-            default_factory=u.empty(TypeForm(t.JsonMapping)),
+            default_factory=dict,
             validate_default=True,
         )
         name: Annotated[
@@ -64,7 +64,7 @@ class FlextTapOracleOicModelsBase:
                 description="Singer JSON schema mapping for the stream",
             ),
         ] = m.Field(
-            default_factory=u.empty(TypeForm(t.JsonMapping)),
+            default_factory=dict,
             validate_default=True,
         )
         requires_design_api: ClassVar[bool] = False
@@ -73,32 +73,39 @@ class FlextTapOracleOicModelsBase:
         api_category: ClassVar[str] = "core"
         default_sort: ClassVar[str | None] = None
         primary_keys: ClassVar[Sequence[str]] = []
-        # Audit-trail properties carried by every OIC stream schema; declared
-        # once here and spread into each stream's SingerPropertiesList.
-        oic_common_properties: ClassVar[
-            tuple[FlextTapOracleOicProtocolsBase.SingerProperty, ...]
-        ] = (
-            m.Meltano.SingerProperty(
-                "created",
-                m.Meltano.SingerDateTimeType(),
-                description="Creation timestamp",
-            ),
-            m.Meltano.SingerProperty(
-                "lastUpdated",
-                m.Meltano.SingerDateTimeType(),
-                description="Last update timestamp",
-            ),
-            m.Meltano.SingerProperty(
-                "createdBy",
-                m.Meltano.SingerStringType(),
-                description="Created by user",
-            ),
-            m.Meltano.SingerProperty(
-                "lastUpdatedBy",
-                m.Meltano.SingerStringType(),
-                description="Last updated by user",
-            ),
-        )
+
+        @staticmethod
+        def oic_common_properties() -> tuple[
+            FlextTapOracleOicProtocolsBase.SingerProperty, ...
+        ]:
+            """Build the shared audit properties when a stream needs its schema.
+
+            Returns:
+                The creation and modification fields for this schema.
+
+            """
+            return (
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                    "created",
+                    flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                    description="Creation timestamp",
+                ),
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                    "lastUpdated",
+                    flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                    description="Last update timestamp",
+                ),
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                    "createdBy",
+                    flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                    description="Created by user",
+                ),
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                    "lastUpdatedBy",
+                    flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                    description="Last updated by user",
+                ),
+            )
 
         @staticmethod
         def schema_mapping(
