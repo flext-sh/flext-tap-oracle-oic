@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Annotated, ClassVar
 
+import flext_meltano
 from flext_meltano import m, t
 
 from flext_tap_oracle_oic._protocols import FlextTapOracleOicProtocolsBase
@@ -84,24 +85,24 @@ class FlextTapOracleOicModelsBase:
 
             """
             return (
-                m.Meltano.SingerProperty(
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
                     "created",
-                    m.Meltano.SingerDateTimeType(),
+                    flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
                     description="Creation timestamp",
                 ),
-                m.Meltano.SingerProperty(
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
                     "lastUpdated",
-                    m.Meltano.SingerDateTimeType(),
+                    flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
                     description="Last update timestamp",
                 ),
-                m.Meltano.SingerProperty(
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
                     "createdBy",
-                    m.Meltano.SingerStringType(),
+                    flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
                     description="Created by user",
                 ),
-                m.Meltano.SingerProperty(
+                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
                     "lastUpdatedBy",
-                    m.Meltano.SingerStringType(),
+                    flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
                     description="Last updated by user",
                 ),
             )
