@@ -16,16 +16,14 @@ from flext_tap_oracle_oic import (
     FlextTapOracleOicAuthenticator,
     FlextTapOracleOicClient,
     FlextTapOracleOicSettings,
+    _models,
     c,
     p,
     r,
     t,
     u,
 )
-from flext_tap_oracle_oic._models import (
-    FlextTapOracleOicModelsBase,
-    FlextTapOracleOicModelsStreams,
-)
+from flext_tap_oracle_oic._models import FlextTapOracleOicModelsBase
 
 
 class FlextTapOracleOic(FlextMeltanoAbstractions):
@@ -141,8 +139,8 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         # The registry derives from the declaring namespace: every stream class
         # owns its ``name`` default, so no hand-maintained name→class table exists.
         registry: MutableMapping[str, type[FlextTapOracleOicModelsBase.StreamBase]] = {}
-        for member_name in tuple(vars(FlextTapOracleOicModelsStreams)):
-            member = getattr(FlextTapOracleOicModelsStreams, member_name)
+        for member_name in tuple(vars(_models.FlextTapOracleOicModelsStreams)):
+            member = getattr(_models.FlextTapOracleOicModelsStreams, member_name)
             if not isinstance(member, type) or not issubclass(
                 member,
                 FlextTapOracleOicModelsBase.StreamBase,

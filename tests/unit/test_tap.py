@@ -7,6 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 from tests import (
     FlextTapOracleOic,
     FlextTapOracleOicPaginator,
@@ -33,7 +35,7 @@ class TestsFlextTapOracleOic:
         tm.that(tap_instance.tap_type, eq=tap_oracle_oic.name)
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("include_infrastructure", "expected_infrastructure"),
         [(False, False), (True, True), (None, None)],
     )
@@ -62,7 +64,7 @@ class TestsFlextTapOracleOic:
     @staticmethod
     def test_public_settings_reject_string_infrastructure_flag() -> None:
         """The strict namespace rejects strings even in the public relaxed mode."""
-        with u.Tests.raises(
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
             c.ValidationError,
             match=r"TapOracleOic\.include_infrastructure",
         ):
@@ -72,7 +74,9 @@ class TestsFlextTapOracleOic:
             )
 
     @staticmethod
-    @c.Tests.MARK.parametrize("envelope_key", ["items", "data"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "envelope_key", ["items", "data"]
+    )
     def test_paginator_returns_raw_tokens_and_stops_on_empty_pages(
         envelope_key: str,
     ) -> None:
@@ -105,7 +109,9 @@ class TestsFlextTapOracleOic:
         tm.that(paginator.fetch_next(empty_response), where=exhausted)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("envelope_key", ["items", "data"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "envelope_key", ["items", "data"]
+    )
     def test_paginator_rejects_malformed_pages(envelope_key: str) -> None:
         """Malformed collection payloads cannot signal successful exhaustion."""
         response = m.Api.HttpResponse(
@@ -114,5 +120,5 @@ class TestsFlextTapOracleOic:
             body={envelope_key: "not-a-collection"},
         )
 
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             FlextTapOracleOicPaginator().fetch_next(response)

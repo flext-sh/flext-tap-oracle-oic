@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated, override
+from typing import TYPE_CHECKING, Annotated, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
@@ -70,7 +70,23 @@ class FlextTapOracleOicService(FlextMeltanoTapServiceBase):
         )
 
 
-tap_oracle_oic: FlextTapOracleOicService = FlextTapOracleOicService.fetch_global()
-"""Shared ``FlextTapOracleOicService`` instance for the Oracle OIC tap."""
+if TYPE_CHECKING:
+    tap_oracle_oic: FlextTapOracleOicService
+
+
+def __getattr__(name: str) -> FlextTapOracleOicService:
+    """Resolve the tap_oracle_oic singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "tap_oracle_oic":
+        return FlextTapOracleOicService.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapOracleOicService", "tap_oracle_oic"]
