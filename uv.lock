@@ -515,7 +515,7 @@ wheels = [
 [[package]]
 name = "flext-api"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-api.git?rev=0.12.0-dev#b1ff8a8f72e7d8e84f12cd6fa8b9434060885d00" }
+source = { git = "https://github.com/flext-sh/flext-api.git?rev=0.12.0-dev#5d3bd73e6389cf16f043fb800e6e84b2aeaacc69" }
 dependencies = [
     { name = "flext-cli" },
     { name = "flext-core" },
@@ -527,7 +527,7 @@ dependencies = [
 [[package]]
 name = "flext-auth"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-auth.git?rev=0.12.0-dev#57dc7a8a16a915ec2229aff34eefbe9f6c2e7ceb" }
+source = { git = "https://github.com/flext-sh/flext-auth.git?rev=0.12.0-dev#2040e4879e54f7c6a22c504a9ac0b1c04dcada63" }
 dependencies = [
     { name = "bcrypt" },
     { name = "flext-api" },
@@ -540,7 +540,7 @@ dependencies = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#5704a7145a02277e3d9d914e01f529542d0c0948" }
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#dfba2ce9e236c051291c6159ecb341c012b1d309" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -562,8 +562,8 @@ dependencies = [
 
 [[package]]
 name = "flext-core"
-version = "0.12.9"
-source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#9ee707586f9d495756ed31070da97fc50b980bc4" }
+version = "0.12.10"
+source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#1dcd5c93f6cbadf0a5d895e6d8922f5e426a8066" }
 dependencies = [
     { name = "annotated-types" },
     { name = "packaging" },
@@ -577,8 +577,8 @@ dependencies = [
 
 [[package]]
 name = "flext-infra"
-version = "0.12.11"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#815000decf514a1cecec4586ee4172d5450913b2" }
+version = "0.12.13"
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#742325ffb91d3fbf049cc70b8bba12fc1f559e18" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -604,7 +604,7 @@ dependencies = [
 [[package]]
 name = "flext-meltano"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#b08cc0db8989be91344026126275127b23e189b7" }
+source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#31528f1cf0e78766ab1015a87f5810bbe0f72554" }
 dependencies = [
     { name = "flext-cli" },
     { name = "flext-core" },
@@ -615,7 +615,7 @@ dependencies = [
 [[package]]
 name = "flext-oracle-oic"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-oracle-oic.git?rev=0.12.0-dev#15fe40829a4a0206767eca5f36e91dcb7b25ec8d" }
+source = { git = "https://github.com/flext-sh/flext-oracle-oic.git?rev=0.12.0-dev#3aa31a799a86b7480a5ad004b48e8b342f9ab7b3" }
 dependencies = [
     { name = "flext-api" },
     { name = "flext-auth" },
@@ -773,7 +773,7 @@ dev = [
 [[package]]
 name = "flext-tests"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#92333e9f6cb0eeb15702b2e456ee3e7daef839d2" }
+source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#f58ce04a5a0ac820bc55779a77a854c7a19bb5d8" }
 dependencies = [
     { name = "docker" },
     { name = "flext-cli" },
@@ -799,7 +799,7 @@ dependencies = [
 [[package]]
 name = "flext-web"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-web.git?rev=0.12.0-dev#c1ffa491f001f72bf87f3baf7271d7542e17e4a2" }
+source = { git = "https://github.com/flext-sh/flext-web.git?rev=0.12.0-dev#cf825521c539041a90c2e1a5c587a9058a4e59ca" }
 dependencies = [
     { name = "fastapi" },
     { name = "flext-cli" },
