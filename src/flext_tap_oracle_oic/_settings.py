@@ -72,8 +72,8 @@ class FlextTapOracleOicSettings(FlextSettings):
         )
 
 
-if TYPE_CHECKING:
-    settings: FlextTapOracleOicSettings
+settings: FlextTapOracleOicSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextTapOracleOicSettings:
