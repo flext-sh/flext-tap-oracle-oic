@@ -8,12 +8,17 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Generator, Mapping, Sequence
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from secrets import token_urlsafe
+from threading import Thread
 from typing import TYPE_CHECKING
+from urllib.parse import parse_qs, urlsplit
 
 from flext_tests import FlextTestsUtilities
 
-from tests import FlextTapOracleOicUtilities, p, tm
+from tests import FlextTapOracleOicUtilities, p, t, tm
 
 if TYPE_CHECKING:
     from tests import FlextTapOracleOic
@@ -24,6 +29,55 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
 
     class Tests(FlextTestsUtilities.Tests):
         """Typed helpers for public tap behavior."""
+
+        @staticmethod
+        @contextmanager
+        def oic_server(
+            items: Sequence[t.JsonDict], seen: list[tuple[str, int]]
+        ) -> Generator[str]:
+            """Serve a token and one paged collection on a real local socket.
+
+            Yields:
+                The base URL; ``seen`` collects the path and offset of each read.
+
+            """
+
+            class Handler(BaseHTTPRequestHandler):
+                """Bounded peer that speaks the token and collection contracts."""
+
+                def do_POST(self) -> None:
+                    """Grant a token to any client."""
+                    self.rfile.read(int(self.headers["Content-Length"]))
+                    self.reply({"access_token": token_urlsafe()})
+
+                def do_GET(self) -> None:
+                    """Return the requested page of the collection."""
+                    url = urlsplit(self.path)
+                    query = parse_qs(url.query)
+                    offset, limit = int(query["offset"][0]), int(query["limit"][0])
+                    seen.append((url.path, offset))
+                    self.reply({"items": [*items[offset : offset + limit]]})
+
+                def reply(self, payload: t.JsonDict) -> None:
+                    """Write one JSON response."""
+                    body = tm.ok(
+                        TestsFlextTapOracleOicUtilities.Cli.json_dumps(payload)
+                    ).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+
+            server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                yield f"http://127.0.0.1:{server.server_port}"
+            finally:
+                server.shutdown()
+                thread.join()
+                server.server_close()
 
         @staticmethod
         def discover_stream_names(
