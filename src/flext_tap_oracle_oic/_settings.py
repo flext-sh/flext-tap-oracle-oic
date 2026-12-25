@@ -42,42 +42,26 @@ class FlextTapOracleOicSettings(FlextSettings):
                 description="OAuth token URL",
             ),
         ] = f"{_DEFAULT_BASE_URL}/oauth/token"
+        oauth_scope: Annotated[
+            str | None,
+            m.Field(description="OAuth scope; the scope of all resources when absent"),
+        ] = None
         oauth_audience: Annotated[
             str | None,
             m.Field(
-                validation_alias=m.AliasChoices("oauth_audience", "oauth_scope"),
-                description="OAuth audience; oauth_scope in the Singer configuration",
-            ),
-        ] = "urn:opc:resource:consumer:all"
-        base_url: Annotated[
-            str,
-            m.Field(
-                validation_alias=m.AliasChoices("base_url", "oic_url"),
-                description="OIC host URL; oic_url in the Singer configuration",
-            ),
-        ] = _DEFAULT_BASE_URL
-        integration_instance: Annotated[
-            str | None,
-            m.Field(
-                description="Service instance name; required by a design-time URL",
+                description="Instance audience; composes the two documented scopes"
             ),
         ] = None
-        timeout: Annotated[int, m.Field(ge=1, description="HTTP timeout (s)")] = 30
-        max_retries: Annotated[int, m.Field(ge=0, description="Max retries")] = 3
-        page_size: Annotated[int, m.Field(ge=1, description="Page size")] = 10
+        oic_url: Annotated[str, m.Field(description="OIC host URL")] = _DEFAULT_BASE_URL
+        integration_instance: Annotated[
+            str | None,
+            m.Field(description="Service instance name; required by a design-time URL"),
+        ] = None
+        request_timeout: Annotated[int, m.Field(ge=1, description="Timeout (s)")] = 30
+        page_size: Annotated[int, m.Field(ge=1, description="Records per page")] = 50
         include_infrastructure: Annotated[
             bool | None, m.Field(description="Infrastructure streams")
         ] = False
-        include_extended: Annotated[
-            bool, m.Field(description="Extended metadata streams")
-        ] = False
-        include_monitoring: Annotated[
-            bool, m.Field(description="Monitoring streams")
-        ] = False
-        include_logs: Annotated[bool, m.Field(description="Log streams")] = False
-        include_artifacts: Annotated[bool, m.Field(description="Artifact streams")] = (
-            False
-        )
 
     if TYPE_CHECKING:
         TapOracleOic: _TapOracleOic

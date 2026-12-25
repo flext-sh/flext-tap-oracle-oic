@@ -1,8 +1,7 @@
 # AUTO-GENERATED FILE — Regenerate with: make check
 """Singer Oracle OIC tap protocols for FLEXT ecosystem.
 
-Only ``TapOracleOic.Paginator`` (consumed by ``models.py``) remains; every
-other inner protocol lost its last consumer and was deleted (STRICT YAGNI).
+Composes the Meltano and OIC contracts with the stream models of the tap.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT

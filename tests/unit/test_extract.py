@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import base64
 import contextlib
 import io
 from datetime import UTC, datetime, timedelta
@@ -15,7 +16,15 @@ from typing import TYPE_CHECKING
 
 from flext_infra import FlextInfraTestRunner
 
-from tests import FlextTapOracleOicCli, c, t, tm, u
+from tests import (
+    FlextTapOracleOic,
+    FlextTapOracleOicCli,
+    FlextTapOracleOicExtractService,
+    m,
+    t,
+    tm,
+    u,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -24,7 +33,7 @@ if TYPE_CHECKING:
 class TestsFlextTapOracleOicExtract:
     """The tap reads from the saved position and never loses a record."""
 
-    PAGE = c.TapOracleOic.DEFAULT_PAGE_SIZE
+    PAGE = 50
 
     @classmethod
     def _items(cls, days: range) -> list[t.JsonDict]:
@@ -46,20 +55,15 @@ class TestsFlextTapOracleOicExtract:
 
     @staticmethod
     def _sync(
-        tmp_path: Path,
-        items: list[t.JsonDict],
-        stream: str,
-        saved: str | None,
-        instance: str | None = None,
+        tmp_path: Path, items: list[t.JsonDict], stream: str, saved: str | None
     ) -> tuple[int, int, list[int]]:
         """Run the console command over one stream.
 
         Returns:
-            The exit status, the records sent and the offsets read at the
-            documented address for ``instance``.
+            The exit status, the records sent and the offsets read.
 
         """
-        seen: list[tuple[str, str | None, int]] = []
+        seen: list[tuple[str, int]] = []
         config_path, state_path = tmp_path / "config.json", tmp_path / "state.json"
         bookmark: t.JsonDict = (
             {"replication_key": "lastUpdated", "replication_key_value": saved}
@@ -70,7 +74,7 @@ class TestsFlextTapOracleOicExtract:
             tm.ok(u.Cli.json_dumps({"bookmarks": {stream: bookmark}})), "utf-8"
         )
         output = io.StringIO()
-        with u.Tests.oic_server(stream, items, seen) as url:
+        with u.Tests.oic_server(items, seen) as url:
             config_path.write_text(
                 tm.ok(
                     u.Cli.json_dumps({
@@ -78,7 +82,7 @@ class TestsFlextTapOracleOicExtract:
                         "oauth_client_secret": token_urlsafe(),
                         "oauth_token_url": f"{url}/token",
                         "oic_url": url,
-                        "integration_instance": instance,
+                        "integration_instance": "service-1",
                     })
                 ),
                 "utf-8",
@@ -102,9 +106,8 @@ class TestsFlextTapOracleOicExtract:
             ),
             [
                 offset
-                for path, named, offset in seen
-                if path == f"{c.TapOracleOic.OIC_API_BASE_PATH}/{stream}"
-                and named == instance
+                for path, offset in seen
+                if path == f"/ic/api/integration/v1/{stream}"
             ],
         )
 
@@ -114,26 +117,15 @@ class TestsFlextTapOracleOicExtract:
         status, sent, offsets = self._sync(tmp_path, items, "integrations", None)
         tm.that(status, eq=0)
         tm.that(sent, eq=len(items))
-        tm.that(offsets, eq=[0, self.PAGE, 2 * self.PAGE, 3 * self.PAGE])
-
-    def test_design_time_address_names_the_service_instance(
-        self, tmp_path: Path
-    ) -> None:
-        """Every page names the instance a shared design-time host serves."""
-        items = self._items(range(self.PAGE, -1, -1))
-        status, sent, offsets = self._sync(
-            tmp_path, items, "integrations", None, "service-instance"
-        )
-        tm.that(status, eq=0)
-        tm.that(sent, eq=len(items))
-        tm.that(offsets, eq=[0, self.PAGE])
+        tm.that(offsets, eq=[0, self.PAGE, 2 * self.PAGE])
 
     @FlextInfraTestRunner.nodes.mark.parametrize(
         ("stream", "newest_first", "pages"),
         [
             ("integrations", True, 1),
-            ("integrations", False, 4),
-            ("libraries", True, 4),
+            ("integrations", False, 3),
+            ("packages", True, 1),
+            ("libraries", True, 3),
         ],
     )
     def test_saved_position_ends_the_read_only_on_proof(
@@ -157,3 +149,132 @@ class TestsFlextTapOracleOicExtract:
         tm.that(status, eq=0)
         tm.that(sent, eq=4)
         tm.that(offsets, eq=[0, self.PAGE])
+
+    def test_a_page_out_of_order_keeps_the_read_going(self, tmp_path: Path) -> None:
+        """First newer than last is no proof while the middle is not in order."""
+        items = self._items(range(3 * self.PAGE - 1, -1, -1))
+        items[1], items[2] = items[2], items[1]
+        status, sent, offsets = self._sync(
+            tmp_path, items, "integrations", str(items[4]["lastUpdated"])
+        )
+        tm.that((status, sent, offsets), eq=(0, 5, [0, self.PAGE]))
+
+    def test_the_update_at_the_saved_position_is_no_proof(self, tmp_path: Path) -> None:
+        """A page that ends exactly at the position may continue in the next one."""
+        items = self._items(range(3 * self.PAGE - 1, -1, -1))
+        saved = str(items[self.PAGE - 1]["lastUpdated"])
+        status, sent, offsets = self._sync(tmp_path, items, "integrations", saved)
+        tm.that((status, sent, offsets), eq=(0, self.PAGE, [0, self.PAGE]))
+
+    def test_empty_collections_are_a_complete_read(self, tmp_path: Path) -> None:
+        """A collection without records sends none and is no error."""
+        tm.that(self._sync(tmp_path, [], "lookups", None), eq=(0, 0, [0]))
+
+    @staticmethod
+    def test_the_page_size_is_used_and_a_refusal_is_a_failure() -> None:
+        """The configured size reaches the service, and its refusal is no empty read."""
+        seen: list[tuple[str, int]] = []
+        with u.Tests.oic_server([{"id": str(n)} for n in range(5)], seen) as url:
+            result = FlextTapOracleOicExtractService.fetch(
+                m.Meltano.FetchRequest(
+                    stream_name="libraries",
+                    config={
+                        "oauth_client_id": "client",
+                        "oauth_client_secret": token_urlsafe(),
+                        "oauth_token_url": f"{url}/token",
+                        "oic_url": url,
+                        "integration_instance": "service-1",
+                        "page_size": 4,
+                        "request_timeout": 5,
+                    },
+                )
+            )
+            tm.that(len(tm.ok(result).records), eq=5)
+            tm.that([offset for _, offset in seen], eq=[0, 4])
+            seen.clear()
+            refused = FlextTapOracleOicExtractService.fetch(
+                m.Meltano.FetchRequest(
+                    stream_name="libraries",
+                    config={
+                        "oauth_client_id": "client",
+                        "oauth_client_secret": token_urlsafe(),
+                        "oauth_token_url": f"{url}/token",
+                        "oic_url": url,
+                    },
+                )
+            )
+            tm.fail(refused, has="400")
+
+    @staticmethod
+    def test_the_command_fails_on_a_refused_configuration(tmp_path: Path) -> None:
+        """An empty page size is refused before any request, with a failure code."""
+        config = tmp_path / "config.json"
+        config.write_text(
+            tm.ok(
+                u.Cli.json_dumps({
+                    "oauth_client_id": "client",
+                    "oauth_client_secret": token_urlsafe(),
+                    "oauth_token_url": "https://issuer.example/token",
+                    "oic_url": "https://oic.example",
+                    "page_size": None,
+                })
+            ),
+            "utf-8",
+        )
+        tm.that(FlextTapOracleOicCli.run(["--config", str(config)]), eq=1)
+
+    @staticmethod
+    def test_a_refused_setting_is_a_failure() -> None:
+        """A plain-text token address outside this host never raises."""
+        tap = FlextTapOracleOic(
+            settings={
+                "oauth_client_id": "client",
+                "oauth_client_secret": token_urlsafe(),
+                "oauth_token_url": "http://issuer.example/token",
+                "oic_url": "https://oic.example",
+            }
+        )
+        tm.ok(tap.test_connection().failure)
+
+    @staticmethod
+    @FlextInfraTestRunner.nodes.mark.parametrize(
+        ("given", "scope"),
+        [
+            ({}, "urn:opc:resource:consumer::all"),
+            ({"oauth_scope": "urn:custom"}, "urn:custom"),
+            (
+                {"oauth_audience": "https://oic.example"},
+                (
+                    "https://oic.example:443urn:opc:resource:consumer::all"
+                    " https://oic.example:443/ic/api/"
+                ),
+            ),
+        ],
+    )
+    def test_the_token_request_is_the_documented_one(
+        given: t.JsonDict, scope: str
+    ) -> None:
+        """The issuer receives the scope and a secret with reserved characters."""
+        granted: list[tuple[str, t.JsonDict]] = []
+        with u.Tests.oic_server([{"id": "one"}], [], granted) as url:
+            tap = FlextTapOracleOic(
+                settings={
+                    "oauth_client_id": "client",
+                    "oauth_client_secret": "a&b%c+d=",
+                    "oauth_token_url": f"{url}/token",
+                    "oic_url": url,
+                    "integration_instance": "service-1",
+                    **given,
+                }
+            )
+            tm.ok(tap.test_connection(), eq=True)
+        client = base64.b64encode(b"client:a%26b%25c%2Bd%3D").decode()
+        tm.that(
+            granted,
+            eq=[
+                (
+                    f"Basic {client}",
+                    {"grant_type": "client_credentials", "scope": scope},
+                )
+            ],
+        )

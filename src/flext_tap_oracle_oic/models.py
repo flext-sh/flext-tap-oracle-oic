@@ -24,8 +24,8 @@ class FlextTapOracleOicModels(
 ):
     """Oracle Integration Cloud tap models extending flext-core m.
 
-    Provides the OIC stream namespace, envelope, and stream base composed from
-    the ``_models`` family; the OIC domain entities live in ``flext-oracle-oic``
+    Provides the OIC stream namespace and the stream base composed from the
+    ``_models`` family; the OIC domain entities live in ``flext-oracle-oic``
     (ADR-006 thin driver), so the tap does not duplicate them.
 
     """
