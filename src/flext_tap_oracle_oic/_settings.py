@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
-from flext_core import FlextSettings, FlextSettingsConfig, m, t
+from flext_core import FlextSettings, FlextSettingsConfig, m
 
 _DEFAULT_BASE_URL = "https://localhost.integration.ocp.oraclecloud.com"
 
@@ -21,7 +21,7 @@ _DEFAULT_BASE_URL = "https://localhost.integration.ocp.oraclecloud.com"
 class FlextTapOracleOicSettings(FlextSettings):
     """Oracle OIC Singer tap settings; fields under ``settings.TapOracleOic.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = (
+    model_config: ClassVar[FlextSettingsConfig.SettingsConfigDict] = (
         FlextSettingsConfig.SettingsConfigDict(
             env_prefix="FLEXT_TAP_ORACLE_OIC_",
             env_nested_delimiter="__",
