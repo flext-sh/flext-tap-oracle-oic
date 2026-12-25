@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 from flext_infra import FlextInfraTestRunner
 
-from tests import FlextTapOracleOicCli, c, t, tm, u
+from tests import FlextTapOracleOic, FlextTapOracleOicCli, c, t, tm, u
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -147,6 +147,23 @@ class TestsFlextTapOracleOicExtract:
         tm.that(status, eq=0)
         tm.that(sent, eq=4)
         tm.that(offsets, eq=[page * self.PAGE for page in range(pages)])
+
+    @staticmethod
+    @FlextInfraTestRunner.nodes.mark.parametrize(
+        ("lifetime", "reused"),
+        [(3600, True), (c.TapOracleOic.MIN_TOKEN_EXPIRY_BUFFER, False), (None, False)],
+    )
+    def test_token_serves_until_it_is_about_to_expire(
+        lifetime: int | None, *, reused: bool
+    ) -> None:
+        """A token is asked for again only when its stated life ends or is unknown."""
+        with u.Tests.oic_server("integrations", (), [], lifetime) as url:
+            authenticator = FlextTapOracleOic(
+                settings={"oauth_token_url": f"{url}/token"}
+            ).client.authenticator
+            first = tm.ok(authenticator.fetch_access_token())
+            second = tm.ok(authenticator.fetch_access_token())
+        tm.that(first == second, eq=reused)
 
     def test_item_without_a_date_keeps_the_read_going(self, tmp_path: Path) -> None:
         """An item whose order is unknown is no proof, and it is sent."""
