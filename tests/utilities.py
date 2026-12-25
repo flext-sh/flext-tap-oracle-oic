@@ -36,10 +36,12 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
             stream: str,
             items: Sequence[t.JsonDict],
             seen: list[tuple[str, str | None, int]],
+            lifetime: int | None = 3600,
         ) -> Generator[str]:
             """Serve a token and the pages of ``stream`` on a real local socket.
 
-            Any other collection is empty.
+            Any other collection is empty. Each token is new and states its
+            ``lifetime`` in seconds, unless there is none.
 
             Yields:
                 The base URL; ``seen`` collects the path, the named service
@@ -53,7 +55,10 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
                 def do_POST(self) -> None:
                     """Grant a token to any client."""
                     self.rfile.read(int(self.headers["Content-Length"]))
-                    self.reply({"access_token": token_urlsafe()})
+                    self.reply({
+                        "access_token": token_urlsafe(),
+                        **({} if lifetime is None else {"expires_in": lifetime}),
+                    })
 
                 def do_GET(self) -> None:
                     """Return the requested page of the collection."""
