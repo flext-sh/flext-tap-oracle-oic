@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Generator, Mapping, Sequence
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from secrets import token_urlsafe
 from threading import Thread
 from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, urlsplit
@@ -47,7 +48,7 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
                 def do_POST(self) -> None:
                     """Grant a token to any client."""
                     self.rfile.read(int(self.headers["Content-Length"]))
-                    self.reply({"access_token": "granted"})
+                    self.reply({"access_token": token_urlsafe()})
 
                 def do_GET(self) -> None:
                     """Return the requested page of the collection."""

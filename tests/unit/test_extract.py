@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import io
 from datetime import UTC, datetime, timedelta
+from secrets import token_urlsafe
 from typing import TYPE_CHECKING
 
 from flext_infra import FlextInfraTestRunner
@@ -69,7 +70,7 @@ class TestsFlextTapOracleOicExtract:
                 tm.ok(
                     u.Cli.json_dumps({
                         "oauth_client_id": "client",
-                        "oauth_client_secret": "not-a-secret",
+                        "oauth_client_secret": token_urlsafe(),
                         "oauth_token_url": f"{url}/token",
                         "oic_url": url,
                     })
