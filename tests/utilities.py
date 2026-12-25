@@ -33,12 +33,17 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
         @staticmethod
         @contextmanager
         def oic_server(
-            items: Sequence[t.JsonDict], seen: list[tuple[str, int]]
+            stream: str,
+            items: Sequence[t.JsonDict],
+            seen: list[tuple[str, str | None, int]],
         ) -> Generator[str]:
-            """Serve a token and one paged collection on a real local socket.
+            """Serve a token and the pages of ``stream`` on a real local socket.
+
+            Any other collection is empty.
 
             Yields:
-                The base URL; ``seen`` collects the path and offset of each read.
+                The base URL; ``seen`` collects the path, the named service
+                instance and the offset of each read.
 
             """
 
@@ -55,8 +60,10 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
                     url = urlsplit(self.path)
                     query = parse_qs(url.query)
                     offset, limit = int(query["offset"][0]), int(query["limit"][0])
-                    seen.append((url.path, offset))
-                    self.reply({"items": [*items[offset : offset + limit]]})
+                    instance = query.get("integrationInstance", [None])[0]
+                    seen.append((url.path, instance, offset))
+                    served = items if url.path.endswith(f"/{stream}") else ()
+                    self.reply({"items": [*served[offset : offset + limit]]})
 
                 def reply(self, payload: t.JsonDict) -> None:
                     """Write one JSON response."""

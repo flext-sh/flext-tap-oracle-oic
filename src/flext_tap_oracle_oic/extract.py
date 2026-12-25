@@ -65,8 +65,8 @@ class FlextTapOracleOicExtractService:
         records: list[t.JsonMapping] = []
         while True:
             response = tap.client.get(
-                f"{stream.path}?limit={paginator.page_size}"
-                f"&offset={paginator.current_value}",
+                stream.path,
+                {"limit": paginator.page_size, "offset": paginator.current_value},
             )
             if response.failure:
                 return r[p.Meltano.FetchResult].from_failure(response)
