@@ -16,14 +16,16 @@ from flext_tap_oracle_oic import (
     FlextTapOracleOicAuthenticator,
     FlextTapOracleOicClient,
     FlextTapOracleOicSettings,
-    _models,
     c,
     p,
     r,
     t,
     u,
 )
-from flext_tap_oracle_oic._models import FlextTapOracleOicModelsBase
+from flext_tap_oracle_oic._models import (
+    FlextTapOracleOicModelsBase,
+    FlextTapOracleOicModelsStreams,
+)
 
 
 class FlextTapOracleOic(FlextMeltanoAbstractions):
@@ -43,7 +45,14 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
                 "secret": True,  # nosec B105
             },
             "oauth_token_url": {"type": "string", "description": "OAuth2 token URL"},
-            "oic_url": {"type": "string", "description": "OIC instance URL"},
+            "oic_url": {
+                "type": "string",
+                "description": "OIC host URL, without the API path",
+            },
+            "integration_instance": {
+                "type": ["string", "null"],
+                "description": "Service instance name; required by a design-time URL",
+            },
             "oauth_scope": {"type": ["string", "null"], "description": "OAuth2 scope"},
             "include_infrastructure": {
                 "type": ["boolean", "null"],
@@ -93,31 +102,11 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
     def client(self) -> FlextTapOracleOicClient:
         """The Oracle OIC API client, constructing it on first access."""
         if self._client is None:
-            config_dict = self._tap_config
-            oic_config_data: t.JsonMapping = {
-                "oauth_client_id": str(config_dict["oauth_client_id"]),
-                "oauth_client_secret": str(config_dict["oauth_client_secret"]),
-                "oauth_token_url": str(config_dict["oauth_token_url"]),
-                "oauth_audience": str(
-                    config_dict.get("oauth_scope", "urn:opc:resource:consumer:all"),
-                ),
-                "base_url": str(config_dict["oic_url"]),
-                "timeout": u.to_positive_int(
-                    config_dict.get("request_timeout"),
-                    default=30,
-                ),
-                "max_retries": u.to_positive_int(
-                    config_dict.get("max_retries"),
-                    default=3,
-                ),
-            }
-            oic_config = FlextTapOracleOicSettings.model_validate({
-                "TapOracleOic": oic_config_data,
-            })
-            authenticator = FlextTapOracleOicAuthenticator(settings=oic_config)
             self._client = FlextTapOracleOicClient(
-                settings=oic_config,
-                authenticator=authenticator,
+                settings=self._oic_settings,
+                authenticator=FlextTapOracleOicAuthenticator(
+                    settings=self._oic_settings
+                ),
             )
         return self._client
 
@@ -139,8 +128,8 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
         # The registry derives from the declaring namespace: every stream class
         # owns its ``name`` default, so no hand-maintained name→class table exists.
         registry: MutableMapping[str, type[FlextTapOracleOicModelsBase.StreamBase]] = {}
-        for member_name in tuple(vars(_models.FlextTapOracleOicModelsStreams)):
-            member = getattr(_models.FlextTapOracleOicModelsStreams, member_name)
+        for member_name in tuple(vars(FlextTapOracleOicModelsStreams)):
+            member = getattr(FlextTapOracleOicModelsStreams, member_name)
             if not isinstance(member, type) or not issubclass(
                 member,
                 FlextTapOracleOicModelsBase.StreamBase,

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsSettings
 
-from flext_tap_oracle_oic import FlextTapOracleOicSettings
+from tests import FlextTapOracleOicSettings
 
 
 class TestsFlextTapOracleOicSettings(FlextTapOracleOicSettings, FlextTestsSettings):

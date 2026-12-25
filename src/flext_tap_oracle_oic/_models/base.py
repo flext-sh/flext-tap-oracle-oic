@@ -10,8 +10,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Annotated, ClassVar
 
-import flext_meltano
-from flext_meltano import m, t
+from flext_meltano import FlextMeltanoSingerSdk, m, t
 
 from flext_tap_oracle_oic._protocols import FlextTapOracleOicProtocolsBase
 
@@ -71,7 +70,8 @@ class FlextTapOracleOicModelsBase:
         requires_runtime_api: ClassVar[bool] = False
         api_path: ClassVar[str | None] = None
         api_category: ClassVar[str] = "core"
-        default_sort: ClassVar[str | None] = None
+        updated_order: ClassVar[bool] = False
+        """The service documents that it lists this collection by update time."""
         primary_keys: ClassVar[Sequence[str]] = []
 
         @staticmethod
@@ -85,24 +85,24 @@ class FlextTapOracleOicModelsBase:
 
             """
             return (
-                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                FlextMeltanoSingerSdk.SingerProperty(
                     "created",
-                    flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                    FlextMeltanoSingerSdk.SingerDateTimeType(),
                     description="Creation timestamp",
                 ),
-                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                FlextMeltanoSingerSdk.SingerProperty(
                     "lastUpdated",
-                    flext_meltano.FlextMeltanoSingerSdk.SingerDateTimeType(),
+                    FlextMeltanoSingerSdk.SingerDateTimeType(),
                     description="Last update timestamp",
                 ),
-                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                FlextMeltanoSingerSdk.SingerProperty(
                     "createdBy",
-                    flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                    FlextMeltanoSingerSdk.SingerStringType(),
                     description="Created by user",
                 ),
-                flext_meltano.FlextMeltanoSingerSdk.SingerProperty(
+                FlextMeltanoSingerSdk.SingerProperty(
                     "lastUpdatedBy",
-                    flext_meltano.FlextMeltanoSingerSdk.SingerStringType(),
+                    FlextMeltanoSingerSdk.SingerStringType(),
                     description="Last updated by user",
                 ),
             )

@@ -42,10 +42,26 @@ class FlextTapOracleOicSettings(FlextSettings):
                 description="OAuth token URL",
             ),
         ] = f"{_DEFAULT_BASE_URL}/oauth/token"
-        oauth_audience: Annotated[str, m.Field(description="OAuth audience")] = ""
-        base_url: Annotated[str, m.Field(description="OIC base URL")] = (
-            _DEFAULT_BASE_URL
-        )
+        oauth_audience: Annotated[
+            str | None,
+            m.Field(
+                validation_alias=m.AliasChoices("oauth_audience", "oauth_scope"),
+                description="OAuth audience; oauth_scope in the Singer configuration",
+            ),
+        ] = "urn:opc:resource:consumer:all"
+        base_url: Annotated[
+            str,
+            m.Field(
+                validation_alias=m.AliasChoices("base_url", "oic_url"),
+                description="OIC host URL; oic_url in the Singer configuration",
+            ),
+        ] = _DEFAULT_BASE_URL
+        integration_instance: Annotated[
+            str | None,
+            m.Field(
+                description="Service instance name; required by a design-time URL",
+            ),
+        ] = None
         timeout: Annotated[int, m.Field(ge=1, description="HTTP timeout (s)")] = 30
         max_retries: Annotated[int, m.Field(ge=0, description="Max retries")] = 3
         page_size: Annotated[int, m.Field(ge=1, description="Page size")] = 10

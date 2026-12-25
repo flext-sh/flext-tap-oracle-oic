@@ -9,8 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from flext_tap_oracle_oic import FlextTapOracleOic
-from tests import m, p, u
+from tests import FlextTapOracleOic, m, p, u
 
 
 @pytest.fixture

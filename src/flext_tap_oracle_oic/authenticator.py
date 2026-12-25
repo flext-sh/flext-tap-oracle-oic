@@ -86,6 +86,7 @@ class FlextTapOracleOicAuthenticator:
                 "client_secret": self.settings.TapOracleOic.oauth_client_secret,
                 "audience": self.settings.TapOracleOic.oauth_audience,
             }.items()
+            if value is not None
         )
         response_result = self._api_client.post(
             self.settings.TapOracleOic.oauth_token_url,
