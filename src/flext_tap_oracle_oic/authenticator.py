@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from time import monotonic
 from typing import TYPE_CHECKING, ClassVar
 
 from flext_api import FlextApi, FlextApiSettings
@@ -40,6 +41,7 @@ class FlextTapOracleOicAuthenticator:
         # self.settings.TapOracleOic.* (namespaced SSOT, ADR-005).
         self.settings = settings
         self._access_token: str | None = None
+        self._expires_at = 0.0
         if api_client is None:
             api_config = FlextApiSettings.model_validate({})
             self._api_client: FlextApi = FlextApi(runtime_settings=api_config)
@@ -57,14 +59,18 @@ class FlextTapOracleOicAuthenticator:
         return self._api_client
 
     def fetch_access_token(self) -> p.Result[str]:
-        """Fetch an OAuth2 access token using the client credentials flow.
+        """Return the stored access token, or ask for one when it has expired.
+
+        A response without a numeric ``expires_in`` gives a token for one use.
 
         Returns:
-            Result succeeding with the fetched access token (also stored on
-            the authenticator), or failing with the request, HTTP-status,
+            Result succeeding with the access token (also stored on the
+            authenticator), or failing with the request, HTTP-status,
             or response-payload error.
 
         """
+        if self._access_token and monotonic() < self._expires_at:
+            return r[str].ok(self._access_token)
         try:
             return self._token_response().flat_map(self._extract_access_token)
         except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
@@ -124,6 +130,15 @@ class FlextTapOracleOicAuthenticator:
         match token_data.get("access_token"):
             case str() as access_token_str if access_token_str:
                 self._access_token = access_token_str
+                match token_data.get("expires_in"):
+                    case int() | float() as lifetime:
+                        self._expires_at = (
+                            monotonic()
+                            + lifetime
+                            - c.TapOracleOic.MIN_TOKEN_EXPIRY_BUFFER
+                        )
+                    case _:
+                        self._expires_at = 0.0
                 self.logger.info("OAuth2 access token obtained successfully")
                 return r[str].ok(access_token_str)
             case _:
