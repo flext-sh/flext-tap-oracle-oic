@@ -33,17 +33,15 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
         @staticmethod
         @contextmanager
         def oic_server(
-            stream: str,
             items: Sequence[t.JsonDict],
-            seen: list[tuple[str, str | None, int]],
+            seen: list[tuple[str, int]],
+            granted: list[tuple[str, t.JsonDict]] | None = None,
         ) -> Generator[str]:
-            """Serve a token and the pages of ``stream`` on a real local socket.
-
-            Any other collection is empty.
+            """Serve a token and one paged collection on a real local socket.
 
             Yields:
-                The base URL; ``seen`` collects the path, the named service
-                instance and the offset of each read.
+                The base URL; ``seen`` collects the path and offset of each read, and
+                ``granted`` the client and the form of each token request.
 
             """
 
@@ -52,18 +50,32 @@ class TestsFlextTapOracleOicUtilities(FlextTestsUtilities, FlextTapOracleOicUtil
 
                 def do_POST(self) -> None:
                     """Grant a token to any client."""
-                    self.rfile.read(int(self.headers["Content-Length"]))
-                    self.reply({"access_token": token_urlsafe()})
+                    body = self.rfile.read(int(self.headers["Content-Length"]))
+                    if granted is not None:
+                        form = parse_qs(body.decode(), strict_parsing=True)
+                        granted.append((
+                            str(self.headers["Authorization"]),
+                            {key: value[0] for key, value in form.items()},
+                        ))
+                    self.reply({
+                        "access_token": token_urlsafe(),
+                        "token_type": "Bearer",
+                        "expires_in": 3600,
+                    })
 
                 def do_GET(self) -> None:
                     """Return the requested page of the collection."""
                     url = urlsplit(self.path)
                     query = parse_qs(url.query)
                     offset, limit = int(query["offset"][0]), int(query["limit"][0])
-                    instance = query.get("integrationInstance", [None])[0]
-                    seen.append((url.path, instance, offset))
-                    served = items if url.path.endswith(f"/{stream}") else ()
-                    self.reply({"items": [*served[offset : offset + limit]]})
+                    if query.get("integrationInstance") != ["service-1"]:
+                        self.send_error(400, "integrationInstance is required")
+                        return
+                    seen.append((url.path, offset))
+                    self.reply({
+                        "items": [*items[offset : offset + limit]],
+                        "hasMore": offset + limit < len(items),
+                    })
 
                 def reply(self, payload: t.JsonDict) -> None:
                     """Write one JSON response."""

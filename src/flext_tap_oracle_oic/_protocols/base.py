@@ -1,8 +1,7 @@
 """Singer Oracle OIC tap protocol contracts.
 
-Only ``TapOracleOic.Paginator`` (consumed by ``models.py``) remains alongside
-its Singer SDK helper contracts; every other inner protocol lost its last
-consumer and was deleted (STRICT YAGNI).
+Structural contracts of the Singer SDK helpers and of the stream models. The
+contracts of the service itself belong to ``flext-oracle-oic``.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -10,29 +9,13 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 from flext_meltano import FlextMeltanoProtocols, t
-
-if TYPE_CHECKING:
-    from flext_api import FlextApiModels
 
 
 class FlextTapOracleOicProtocolsBase:
     """Singer Tap Oracle OIC structural protocol contracts for ``p.TapOracleOic``."""
-
-    @runtime_checkable
-    class Paginator(Protocol):
-        """Structural paginator contract used by stream models."""
-
-        current_value: int
-
-        def fetch_next(
-            self,
-            response: FlextApiModels.Api.HttpResponse,
-        ) -> int | None:
-            """Fetch the next pagination token for a response."""
-            ...
 
     @runtime_checkable
     class SingerProperty(Protocol):
