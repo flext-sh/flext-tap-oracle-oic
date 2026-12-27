@@ -13,19 +13,13 @@ from flext_core.lazy import install_lazy_exports
 
 if TYPE_CHECKING:
     from flext_tap_oracle_oic._models.base import FlextTapOracleOicModelsBase
-    from flext_tap_oracle_oic._models.envelope import FlextTapOracleOicModelsEnvelope
     from flext_tap_oracle_oic._models.streams import FlextTapOracleOicModelsStreams
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextTapOracleOicModelsBase": ".base",
-    "FlextTapOracleOicModelsEnvelope": ".envelope",
     "FlextTapOracleOicModelsStreams": ".streams",
 }
-__all__ = (
-    "FlextTapOracleOicModelsBase",
-    "FlextTapOracleOicModelsEnvelope",
-    "FlextTapOracleOicModelsStreams",
-)
+__all__ = ("FlextTapOracleOicModelsBase", "FlextTapOracleOicModelsStreams")
 
 install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -17,8 +17,8 @@ Singer **tap** (extractor) for Oracle Integration Cloud. Thin driver over
 ```text
 src/flext_tap_oracle_oic/
 ├── api.py            # FlextTapOracleOicService(FlextMeltanoTapServiceBase)
-├── tap.py            # OAuth2 client-credentials authentication
-├── tap_streams.py    # stream topology (+ _models/streams.py::ALL_STREAMS)
+├── tap.py            # settings, stream catalog and the client of flext-oracle-oic
+├── extract.py        # reads one stream page by page
 ├── constants.py typings.py protocols.py models.py utilities.py   # AUTO-GENERATED facets
 └── _models/
 ```
@@ -28,13 +28,13 @@ src/flext_tap_oracle_oic/
 | Symbol                     | Kind  | Location | Role                                                |
 | -------------------------- | ----- | -------- | --------------------------------------------------- |
 | `FlextTapOracleOicService` | class | `api.py` | `FlextMeltanoTapServiceBase`                        |
-| tap                        | code  | `tap.py` | OAuth2 auth; uses `_models/streams.py::ALL_STREAMS` |
+| `FlextTapOracleOic`        | class | `tap.py` | Settings, stream catalog, client of the OIC library |
 
 ## Conventions (specific to this package)
 
 - Settings use `settings.TapOracleOic.*`.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
-- Codemod governance (ast-grep + make mod): ADR-014.
+- Codemod governance (Rope rules + make mod): ADR-014.
 
 ## Anti-Patterns / Gotchas
 

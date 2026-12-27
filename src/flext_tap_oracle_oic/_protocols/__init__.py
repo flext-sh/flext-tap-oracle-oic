@@ -13,9 +13,6 @@ from flext_core.lazy import install_lazy_exports
 
 if TYPE_CHECKING:
     from flext_tap_oracle_oic._protocols.base import FlextTapOracleOicProtocolsBase
-    from flext_tap_oracle_oic._protocols.envelope import (
-        FlextTapOracleOicProtocolsEnvelope,
-    )
     from flext_tap_oracle_oic._protocols.streams import (
         FlextTapOracleOicProtocolsStreams,
     )
@@ -23,13 +20,8 @@ if TYPE_CHECKING:
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextTapOracleOicProtocolsBase": ".base",
-    "FlextTapOracleOicProtocolsEnvelope": ".envelope",
     "FlextTapOracleOicProtocolsStreams": ".streams",
 }
-__all__ = (
-    "FlextTapOracleOicProtocolsBase",
-    "FlextTapOracleOicProtocolsEnvelope",
-    "FlextTapOracleOicProtocolsStreams",
-)
+__all__ = ("FlextTapOracleOicProtocolsBase", "FlextTapOracleOicProtocolsStreams")
 
 install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

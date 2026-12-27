@@ -16,14 +16,11 @@ if TYPE_CHECKING:
 
     from flext_tap_oracle_oic import (
         FlextTapOracleOic,
-        FlextTapOracleOicAuthenticator,
         FlextTapOracleOicCli,
-        FlextTapOracleOicClient,
         FlextTapOracleOicConfig,
         FlextTapOracleOicConstants,
         FlextTapOracleOicExtractService,
         FlextTapOracleOicModels,
-        FlextTapOracleOicPaginator,
         FlextTapOracleOicProtocols,
         FlextTapOracleOicService,
         FlextTapOracleOicSettings,
@@ -46,14 +43,11 @@ if TYPE_CHECKING:
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextTapOracleOic": "flext_tap_oracle_oic",
-    "FlextTapOracleOicAuthenticator": "flext_tap_oracle_oic",
     "FlextTapOracleOicCli": "flext_tap_oracle_oic",
-    "FlextTapOracleOicClient": "flext_tap_oracle_oic",
     "FlextTapOracleOicConfig": "flext_tap_oracle_oic",
     "FlextTapOracleOicConstants": "flext_tap_oracle_oic",
     "FlextTapOracleOicExtractService": "flext_tap_oracle_oic",
     "FlextTapOracleOicModels": "flext_tap_oracle_oic",
-    "FlextTapOracleOicPaginator": "flext_tap_oracle_oic",
     "FlextTapOracleOicProtocols": "flext_tap_oracle_oic",
     "FlextTapOracleOicService": "flext_tap_oracle_oic",
     "FlextTapOracleOicSettings": "flext_tap_oracle_oic",
@@ -90,14 +84,11 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
 }
 __all__ = (
     "FlextTapOracleOic",
-    "FlextTapOracleOicAuthenticator",
     "FlextTapOracleOicCli",
-    "FlextTapOracleOicClient",
     "FlextTapOracleOicConfig",
     "FlextTapOracleOicConstants",
     "FlextTapOracleOicExtractService",
     "FlextTapOracleOicModels",
-    "FlextTapOracleOicPaginator",
     "FlextTapOracleOicProtocols",
     "FlextTapOracleOicService",
     "FlextTapOracleOicSettings",

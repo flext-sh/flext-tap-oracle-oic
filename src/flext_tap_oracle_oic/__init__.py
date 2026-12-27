@@ -28,29 +28,23 @@ if TYPE_CHECKING:
     from flext_tap_oracle_oic._config import FlextTapOracleOicConfig, config
     from flext_tap_oracle_oic._settings import FlextTapOracleOicSettings, settings
     from flext_tap_oracle_oic.api import FlextTapOracleOicService, tap_oracle_oic
-    from flext_tap_oracle_oic.authenticator import FlextTapOracleOicAuthenticator
     from flext_tap_oracle_oic.cli import FlextTapOracleOicCli, main
-    from flext_tap_oracle_oic.client import FlextTapOracleOicClient
     from flext_tap_oracle_oic.constants import FlextTapOracleOicConstants, c
     from flext_tap_oracle_oic.extract import FlextTapOracleOicExtractService
     from flext_tap_oracle_oic.models import FlextTapOracleOicModels, m
     from flext_tap_oracle_oic.protocols import FlextTapOracleOicProtocols, p
     from flext_tap_oracle_oic.tap import FlextTapOracleOic
-    from flext_tap_oracle_oic.tap_streams import FlextTapOracleOicPaginator
     from flext_tap_oracle_oic.typings import FlextTapOracleOicTypes, t
     from flext_tap_oracle_oic.utilities import FlextTapOracleOicUtilities, u
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextTapOracleOic": ".tap",
-    "FlextTapOracleOicAuthenticator": ".authenticator",
     "FlextTapOracleOicCli": ".cli",
-    "FlextTapOracleOicClient": ".client",
     "FlextTapOracleOicConfig": "._config",
     "FlextTapOracleOicConstants": ".constants",
     "FlextTapOracleOicExtractService": ".extract",
     "FlextTapOracleOicModels": ".models",
-    "FlextTapOracleOicPaginator": ".tap_streams",
     "FlextTapOracleOicProtocols": ".protocols",
     "FlextTapOracleOicService": ".api",
     "FlextTapOracleOicSettings": "._settings",
@@ -83,14 +77,11 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
 }
 __all__ = (
     "FlextTapOracleOic",
-    "FlextTapOracleOicAuthenticator",
     "FlextTapOracleOicCli",
-    "FlextTapOracleOicClient",
     "FlextTapOracleOicConfig",
     "FlextTapOracleOicConstants",
     "FlextTapOracleOicExtractService",
     "FlextTapOracleOicModels",
-    "FlextTapOracleOicPaginator",
     "FlextTapOracleOicProtocols",
     "FlextTapOracleOicService",
     "FlextTapOracleOicSettings",
