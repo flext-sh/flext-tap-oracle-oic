@@ -49,18 +49,21 @@ class FlextTapOracleOicClient:
         })
         self._api_client = FlextApi(runtime_settings=api_config)
 
-    def get(self, endpoint: str) -> p.Result[FlextApiProtocols.Api.HttpResponse]:
+    def get(
+        self, endpoint: str, query: Mapping[str, str | int] | None = None
+    ) -> p.Result[FlextApiProtocols.Api.HttpResponse]:
         """Perform an authenticated GET request to the OIC API.
 
         Args:
-            endpoint: API path relative to the configured OIC base URL.
+            endpoint: Path below the documented API path of the OIC host.
+            query: Optional query parameters of the endpoint.
 
         Returns:
             Result succeeding with the HTTP response, or failing with the
             auth, transport, or HTTP-status error.
 
         """
-        return self._dispatch(endpoint)
+        return self._dispatch(endpoint, query=query)
 
     def post(
         self,
@@ -70,7 +73,7 @@ class FlextTapOracleOicClient:
         """Perform an authenticated POST request to the OIC API.
 
         Args:
-            endpoint: API path relative to the configured OIC base URL.
+            endpoint: Path below the documented API path of the OIC host.
             data: Optional JSON request body mapping.
 
         Returns:
@@ -86,13 +89,15 @@ class FlextTapOracleOicClient:
         *,
         is_post: bool = False,
         body: str | None = None,
+        query: Mapping[str, str | int] | None = None,
     ) -> p.Result[FlextApiProtocols.Api.HttpResponse]:
         """Send one authenticated request and normalize its outcome.
 
         Args:
-            endpoint: API path relative to the configured OIC base URL.
+            endpoint: Path below the documented API path of the OIC host.
             is_post: Send a POST instead of a GET request.
             body: Encoded request body for POST requests.
+            query: Query parameters; the configured service instance joins them.
 
         Returns:
             Result succeeding with the HTTP response, or failing with the
@@ -104,14 +109,29 @@ class FlextTapOracleOicClient:
             return r[FlextApiProtocols.Api.HttpResponse].fail(
                 f"Failed to get auth headers: {headers_result.error}",
             )
+        oic = self.settings.TapOracleOic
         url = (
-            f"{self.settings.TapOracleOic.base_url.rstrip('/')}/{endpoint.lstrip('/')}"
+            f"{oic.base_url.rstrip('/')}{c.TapOracleOic.OIC_API_BASE_PATH}"
+            f"/{endpoint.lstrip('/')}"
         )
+        instance = (
+            {"integrationInstance": oic.integration_instance}
+            if oic.integration_instance
+            else {}
+        )
+        request_kwargs = {"params": {**(query or {}), **instance}}
         try:
             response_result = (
-                self._api_client.post(url, data=body, headers=headers_result.value)
+                self._api_client.post(
+                    url,
+                    data=body,
+                    headers=headers_result.value,
+                    request_kwargs=request_kwargs,
+                )
                 if is_post
-                else self._api_client.get(url, headers=headers_result.value)
+                else self._api_client.get(
+                    url, headers=headers_result.value, request_kwargs=request_kwargs
+                )
             )
             if response_result.failure:
                 return r[FlextApiProtocols.Api.HttpResponse].fail_op(

@@ -45,7 +45,14 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
                 "secret": True,  # nosec B105
             },
             "oauth_token_url": {"type": "string", "description": "OAuth2 token URL"},
-            "oic_url": {"type": "string", "description": "OIC instance URL"},
+            "oic_url": {
+                "type": "string",
+                "description": "OIC host URL, without the API path",
+            },
+            "integration_instance": {
+                "type": ["string", "null"],
+                "description": "Service instance name; required by a design-time URL",
+            },
             "oauth_scope": {"type": ["string", "null"], "description": "OAuth2 scope"},
             "include_infrastructure": {
                 "type": ["boolean", "null"],

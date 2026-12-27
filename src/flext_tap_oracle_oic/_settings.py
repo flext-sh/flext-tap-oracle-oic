@@ -53,9 +53,15 @@ class FlextTapOracleOicSettings(FlextSettings):
             str,
             m.Field(
                 validation_alias=m.AliasChoices("base_url", "oic_url"),
-                description="OIC base URL; oic_url in the Singer configuration",
+                description="OIC host URL; oic_url in the Singer configuration",
             ),
         ] = _DEFAULT_BASE_URL
+        integration_instance: Annotated[
+            str | None,
+            m.Field(
+                description="Service instance name; required by a design-time URL",
+            ),
+        ] = None
         timeout: Annotated[int, m.Field(ge=1, description="HTTP timeout (s)")] = 30
         max_retries: Annotated[int, m.Field(ge=0, description="Max retries")] = 3
         page_size: Annotated[int, m.Field(ge=1, description="Page size")] = 10

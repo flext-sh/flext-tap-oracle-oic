@@ -46,15 +46,20 @@ class TestsFlextTapOracleOicExtract:
 
     @staticmethod
     def _sync(
-        tmp_path: Path, items: list[t.JsonDict], stream: str, saved: str | None
+        tmp_path: Path,
+        items: list[t.JsonDict],
+        stream: str,
+        saved: str | None,
+        instance: str | None = None,
     ) -> tuple[int, int, list[int]]:
         """Run the console command over one stream.
 
         Returns:
-            The exit status, the records sent and the offsets read.
+            The exit status, the records sent and the offsets read at the
+            documented address for ``instance``.
 
         """
-        seen: list[tuple[str, int]] = []
+        seen: list[tuple[str, str | None, int]] = []
         config_path, state_path = tmp_path / "config.json", tmp_path / "state.json"
         bookmark: t.JsonDict = (
             {"replication_key": "lastUpdated", "replication_key_value": saved}
@@ -65,7 +70,7 @@ class TestsFlextTapOracleOicExtract:
             tm.ok(u.Cli.json_dumps({"bookmarks": {stream: bookmark}})), "utf-8"
         )
         output = io.StringIO()
-        with u.Tests.oic_server(items, seen) as url:
+        with u.Tests.oic_server(stream, items, seen) as url:
             config_path.write_text(
                 tm.ok(
                     u.Cli.json_dumps({
@@ -73,6 +78,7 @@ class TestsFlextTapOracleOicExtract:
                         "oauth_client_secret": token_urlsafe(),
                         "oauth_token_url": f"{url}/token",
                         "oic_url": url,
+                        "integration_instance": instance,
                     })
                 ),
                 "utf-8",
@@ -94,7 +100,12 @@ class TestsFlextTapOracleOicExtract:
                 message["type"] == "RECORD" and message["stream"] == stream
                 for message in messages
             ),
-            [offset for path, offset in seen if path == f"/{stream}"],
+            [
+                offset
+                for path, named, offset in seen
+                if path == f"{c.TapOracleOic.OIC_API_BASE_PATH}/{stream}"
+                and named == instance
+            ],
         )
 
     def test_first_run_reads_every_page(self, tmp_path: Path) -> None:
@@ -104,6 +115,18 @@ class TestsFlextTapOracleOicExtract:
         tm.that(status, eq=0)
         tm.that(sent, eq=len(items))
         tm.that(offsets, eq=[0, self.PAGE, 2 * self.PAGE, 3 * self.PAGE])
+
+    def test_design_time_address_names_the_service_instance(
+        self, tmp_path: Path
+    ) -> None:
+        """Every page names the instance a shared design-time host serves."""
+        items = self._items(range(self.PAGE, -1, -1))
+        status, sent, offsets = self._sync(
+            tmp_path, items, "integrations", None, "service-instance"
+        )
+        tm.that(status, eq=0)
+        tm.that(sent, eq=len(items))
+        tm.that(offsets, eq=[0, self.PAGE])
 
     @FlextInfraTestRunner.nodes.mark.parametrize(
         ("stream", "newest_first", "pages"),
