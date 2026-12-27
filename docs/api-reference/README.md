@@ -28,8 +28,8 @@ This section is generated from public exports and real docstrings.
 ## Surface Summary
 
 - Primary facades: `FlextTapOracleOicVersion`, `FlextTapOracleOicConfig`,
-  `FlextTapOracleOicSettings`, `FlextTapOracleOicService`,
-  `FlextTapOracleOicAuthenticator`, `FlextTapOracleOicCli` (+9 more)
-- Generated module pages: `12`
+  `FlextTapOracleOicSettings`, `FlextTapOracleOicService`, `FlextTapOracleOicCli`,
+  `FlextTapOracleOicConstants` (+6 more)
+- Generated module pages: `9`
 
 Back to [project docs](../index.md).

@@ -11,17 +11,9 @@ from collections.abc import MutableMapping, Sequence
 from typing import ClassVar, override
 
 from flext_meltano import FlextMeltanoAbstractions
+from flext_oracle_oic import FlextOracleOicClient
 
-from flext_tap_oracle_oic import (
-    FlextTapOracleOicAuthenticator,
-    FlextTapOracleOicClient,
-    FlextTapOracleOicSettings,
-    c,
-    p,
-    r,
-    t,
-    u,
-)
+from flext_tap_oracle_oic import FlextTapOracleOicSettings, c, m, p, r, t, u
 from flext_tap_oracle_oic._models import (
     FlextTapOracleOicModelsBase,
     FlextTapOracleOicModelsStreams,
@@ -49,11 +41,26 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
                 "type": "string",
                 "description": "OIC host URL, without the API path",
             },
+            "oauth_scope": {
+                "type": ["string", "null"],
+                "description": "OAuth2 scope, when no audience is given",
+            },
+            "oauth_audience": {
+                "type": ["string", "null"],
+                "description": "Audience of the instance, such as https://host",
+            },
             "integration_instance": {
                 "type": ["string", "null"],
                 "description": "Service instance name; required by a design-time URL",
             },
-            "oauth_scope": {"type": ["string", "null"], "description": "OAuth2 scope"},
+            "request_timeout": {
+                "type": "integer",
+                "description": "Request timeout in seconds",
+            },
+            "page_size": {
+                "type": "integer",
+                "description": "Records per page",
+            },
             "include_infrastructure": {
                 "type": ["boolean", "null"],
                 "description": "Include infrastructure streams",
@@ -91,24 +98,43 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
             {"TapOracleOic": self._tap_config},
             strict=validate_config,
         )
-        self._client: FlextTapOracleOicClient | None = None
 
     @property
     def oic_settings(self) -> FlextTapOracleOicSettings:
         """The typed OIC settings."""
         return self._oic_settings
 
-    @property
-    def client(self) -> FlextTapOracleOicClient:
-        """The Oracle OIC API client, constructing it on first access."""
-        if self._client is None:
-            self._client = FlextTapOracleOicClient(
-                settings=self._oic_settings,
-                authenticator=FlextTapOracleOicAuthenticator(
-                    settings=self._oic_settings
-                ),
-            )
-        return self._client
+    def connect(self) -> p.Result[FlextOracleOicClient]:
+        """Build the client of the OIC library from the settings of the tap.
+
+        Returns:
+            The client, or the setting that the library or the issuer refuses.
+
+        """
+        return r[FlextOracleOicClient].create_from_callable(self._build_client)
+
+    def _build_client(self) -> FlextOracleOicClient:
+        """Give the settings of the tap to the client of the OIC library.
+
+        Returns:
+            The client of the configured instance.
+
+        """
+        tap = self._oic_settings.TapOracleOic
+        return FlextOracleOicClient(
+            connection_config=m.OracleOic.OICConnectionConfig(
+                base_url=tap.oic_url,
+                integration_instance=tap.integration_instance or "",
+                request_timeout=tap.request_timeout,
+            ),
+            auth_config=m.OracleOic.OICAuthConfig(
+                oauth_client_id=tap.oauth_client_id,
+                oauth_client_secret=t.SecretStr(tap.oauth_client_secret),
+                oauth_token_url=tap.oauth_token_url,
+                oauth_client_aud=tap.oauth_audience,
+                oauth_scope=tap.oauth_scope or "",
+            ),
+        )
 
     def discover_oic_streams(
         self,
@@ -191,23 +217,12 @@ class FlextTapOracleOic(FlextMeltanoAbstractions):
 
 
         """
-
-        def _run_test_connection() -> p.Result[bool]:
-            self.logger.info("Testing Oracle OIC connection")
-            test_result = self.client.get("integrations")
-            if test_result.success:
-                self.logger.info("Oracle OIC connection test successful")
-                return r[bool].ok(value=True)
-            error_msg = f"Oracle OIC connection test failed: {test_result.error}"
-            self.logger.error(error_msg)
-            return r[bool].fail(error_msg)
-
-        try:
-            return _run_test_connection()
-        except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
-            exception_msg = f"Oracle OIC connection test exception: {e}"
-            self.logger.exception(exception_msg)
-            return r[bool].fail(exception_msg)
+        self.logger.info("Testing Oracle OIC connection")
+        return self.connect().flat_map(
+            lambda client: next(client.read_pages("/integrations", page_size=1)).map(
+                lambda _page: True
+            )
+        )
 
 
 __all__: list[str] = ["FlextTapOracleOic"]

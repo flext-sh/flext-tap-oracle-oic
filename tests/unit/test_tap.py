@@ -9,17 +9,7 @@ from __future__ import annotations
 
 from flext_infra import FlextInfraTestRunner
 
-from tests import (
-    FlextTapOracleOic,
-    FlextTapOracleOicPaginator,
-    FlextTapOracleOicSettings,
-    c,
-    m,
-    p,
-    t,
-    tm,
-    u,
-)
+from tests import FlextTapOracleOic, FlextTapOracleOicSettings, c, p, tm, u
 
 
 class TestsFlextTapOracleOic:
@@ -72,49 +62,3 @@ class TestsFlextTapOracleOic:
                 settings={"include_infrastructure": "false"},
                 validate_config=False,
             )
-
-    @staticmethod
-    @FlextInfraTestRunner.nodes.mark.parametrize("envelope_key", ["items", "data"])
-    def test_paginator_returns_raw_tokens_and_stops_on_empty_pages(
-        envelope_key: str,
-    ) -> None:
-        """Singer consumes a token or None, never a result wrapper."""
-        paginator = FlextTapOracleOicPaginator()
-        records: list[t.JsonValue] = [
-            {"id": str(index)}
-            for index in range(c.TapOracleOic.DEFAULT_PAGINATOR_PAGE_SIZE)
-        ]
-        body: t.JsonDict = {envelope_key: records}
-        response = m.Api.HttpResponse(
-            status_code=200,
-            request_id="paginator-page-1",
-            body=body,
-        )
-
-        tm.that(
-            paginator.fetch_next(response),
-            eq=paginator.current_value + len(records),
-        )
-        empty_response = m.Api.HttpResponse(
-            status_code=200,
-            request_id="paginator-page-empty",
-            body={envelope_key: []},
-        )
-
-        def exhausted(value: object) -> bool:
-            return value is None
-
-        tm.that(paginator.fetch_next(empty_response), where=exhausted)
-
-    @staticmethod
-    @FlextInfraTestRunner.nodes.mark.parametrize("envelope_key", ["items", "data"])
-    def test_paginator_rejects_malformed_pages(envelope_key: str) -> None:
-        """Malformed collection payloads cannot signal successful exhaustion."""
-        response = m.Api.HttpResponse(
-            status_code=200,
-            request_id="paginator-page-malformed",
-            body={envelope_key: "not-a-collection"},
-        )
-
-        with FlextInfraTestRunner.nodes.raises(c.ValidationError):
-            FlextTapOracleOicPaginator().fetch_next(response)
