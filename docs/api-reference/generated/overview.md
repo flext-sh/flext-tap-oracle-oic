@@ -20,16 +20,16 @@
 - Project class: `integration`
 - Keywords: `data-extraction`, `enterprise`, `etl`, `flext`, `singer`, `tap`, `typed`
 - Main facades: `FlextTapOracleOicVersion`, `FlextTapOracleOicConfig`,
-  `FlextTapOracleOicSettings`, `FlextTapOracleOicService`,
-  `FlextTapOracleOicAuthenticator`, `FlextTapOracleOicCli`, `FlextTapOracleOicClient`,
-  `FlextTapOracleOicConstants` (+7 more)
+  `FlextTapOracleOicSettings`, `FlextTapOracleOicService`, `FlextTapOracleOicCli`,
+  `FlextTapOracleOicConstants`, `FlextTapOracleOicExtractService`,
+  `FlextTapOracleOicModels` (+4 more)
 - Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
 - Public symbol exports: `FlextTapOracleOicVersion`, `FlextTapOracleOicConfig`,
   `config`, `FlextTapOracleOicSettings`, `settings`, `FlextTapOracleOicService`,
-  `tap_oracle_oic`, `FlextTapOracleOicAuthenticator`, `FlextTapOracleOicCli`, `main` (+9
+  `tap_oracle_oic`, `FlextTapOracleOicCli`, `main`, `FlextTapOracleOicConstants` (+6
   more)
 - Exported module shortcuts: *none*
-- Generated module pages: `12`
+- Generated module pages: `9`
 
 ## Next Pages
 
